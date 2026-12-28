@@ -16,7 +16,9 @@ import { ContactCard } from "../../contact-card";
 
 export async function generateStaticParams() {
   const vendors = await listVendors();
-  return vendors.flatMap((v) => v.services.map((s) => ({ id: v.id, serviceId: s.id })));
+  const params = vendors.flatMap((v) => v.services.map((s) => ({ id: v.id, serviceId: s.id })));
+  // No services yet (a new site): one placeholder lets the build check the page; it shows Not found.
+  return params.length ? params : [{ id: "__placeholder__", serviceId: "__placeholder__" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/vendors/[id]/services/[serviceId]">): Promise<Metadata> {

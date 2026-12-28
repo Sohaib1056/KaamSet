@@ -15,7 +15,8 @@ import { Photo } from "@/components/photo";
 
 export async function generateStaticParams() {
   const vendors = await listVendors();
-  return vendors.map((v) => ({ id: v.id }));
+  // With no professionals yet (a new site), one placeholder lets the build check the page; it shows Not found.
+  return vendors.length ? vendors.map((v) => ({ id: v.id })) : [{ id: "__placeholder__" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/vendors/[id]">): Promise<Metadata> {
