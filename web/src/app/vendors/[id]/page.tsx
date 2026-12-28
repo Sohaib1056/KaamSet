@@ -14,7 +14,8 @@ import { businessPlaces, teamSizes } from "@/lib/vendor-portal";
 import { Photo } from "@/components/photo";
 
 export async function generateStaticParams() {
-  const vendors = await listVendors();
+  // The build should not fail when the API is briefly down: pages then render on first visit.
+  const vendors = await listVendors().catch(() => []);
   // With no professionals yet (a new site), one placeholder lets the build check the page; it shows Not found.
   return vendors.length ? vendors.map((v) => ({ id: v.id })) : [{ id: "__placeholder__" }];
 }
