@@ -1,0 +1,13 @@
+{
+  "name": "kaamset",
+  "private": true,
+  "description": "KaamSet: website (web/) and API (api/). Run both with npm run dev.",
+  "scripts": {
+    "dev": "concurrently --names web,api --prefix-colors green,cyan --kill-others-on-fail \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm --prefix web run dev",
+    "dev:api": "npm --prefix api run start:dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

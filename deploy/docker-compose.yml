@@ -1,0 +1,95 @@
+# KaamSet live server: one machine runs the database, the API, the website, HTTPS and backups.
+# First time and after every update:  docker compose up -d --build   (run in this folder, with .env filled in)
+name: kaamset
+
+services:
+  db:
+    # Built for both Intel/AMD and ARM servers (Oracle Cloud's free server is ARM).
+    # The official postgis/postgis image is Intel/AMD only.
+    image: imresamu/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kaamset
+      POSTGRES_USER: kaamset
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kaamset -d kaamset"]
+      interval: 10s
+      retries: 10
+    # No ports: only the other services reach the database.
+
+  api:
+    build: ../api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://kaamset:${DB_PASSWORD}@db:5432/kaamset?schema=public
+      WEB_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
+      TRUST_PROXY: 1 # Caddy
+      PHOTOS_PUBLIC_URL: ${PHOTOS_PUBLIC_URL:?Set PHOTOS_PUBLIC_URL in .env}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:?Set R2_ACCOUNT_ID in .env}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:?Set R2_ACCESS_KEY_ID in .env}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:?Set R2_SECRET_ACCESS_KEY in .env}
+      R2_PHOTOS_BUCKET: ${R2_PHOTOS_BUCKET:-kaamset-photos}
+      R2_PRIVATE_BUCKET: ${R2_PRIVATE_BUCKET:-kaamset-private}
+      SMTP_URL: ${SMTP_URL:?Set SMTP_URL in .env}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:?Set SUPPORT_EMAIL in .env}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+
+  web:
+    build:
+      context: ../web
+      args:
+        PHOTOS_HOST: ${PHOTOS_HOST:-}
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: http://api:4000
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web, api]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  backup:
+    build: ./backup
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: kaamset
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: kaamset
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      # Copies each backup off the server to a private R2 bucket.
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY}
+      R2_BACKUP_BUCKET: ${R2_BACKUP_BUCKET:-kaamset-backups}
+    volumes:
+      - backups:/backups
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
+  backups:

@@ -1,0 +1,15 @@
+node_modules
+
+# Secrets never go to GitHub (each folder's example file shows the names)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large source pictures, not used by the site (the site's own images are in web/public/images)
+/images/
+
+# Local files
+.vercel
+*.log

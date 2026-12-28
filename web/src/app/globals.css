@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* KaamSet brand tokens (from the KaamSet Brand & UI Guide) */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #22c55e;        /* logo and icons */
+  --color-primary: #15803d;      /* primary buttons */
+  --color-primary-hover: #166534;
+  --color-mint: #ecfdf5;         /* mint panels */
+  --color-ink: #112b20;          /* headings and text */
+  --color-muted: #6b7280;        /* secondary text */
+  --color-line: #e5e7eb;         /* borders */
+  --color-star: #fbbf24;         /* rating stars */
+  --color-forest: #0e3b24;       /* deep green for dark banners */
+
+  --color-danger: #dc2626;       /* delete, confirm cancellation */
+  --color-danger-soft: #fee2e2;  /* decline */
+  --color-warning: #f59e0b;      /* pending, warning, urgent */
+  --color-warning-soft: #fef3c7;
+  --color-info: #2563eb;         /* in progress */
+  --color-info-soft: #dbeafe;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 3rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #bbf7d0;
+}
+
+/* Map credit (OpenStreetMap requires it): small and quiet. */
+.leaflet-container .leaflet-control-attribution {
+  font-size: 10px;
+  line-height: 1.4;
+}
