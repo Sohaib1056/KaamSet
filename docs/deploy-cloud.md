@@ -25,7 +25,7 @@ Put all three in **Singapore** so pages stay fast.
 | What | Notes |
 |---|---|
 | **GitHub** | A **private** repository with this code. Railway and Vercel deploy from it. |
-| **Supabase** | Free plan. New project, region **Southeast Asia (Singapore)**. Save the database password it shows. |
+| **Supabase** | Free plan. New project; choose the region yourself (not "auto"): **Southeast Asia (Singapore)**. Save the database password it shows. |
 | **Railway** | Hobby plan (about $5 a month). |
 | **Vercel** | Sign in with GitHub. The free Hobby plan is for non-commercial use; move to Pro when the business earns. |
 | **Domain, R2, SMTP, Sentry** | As in [deploy.md](deploy.md), section 1. |
@@ -38,7 +38,8 @@ Make one long random secret for `PROXY_SECRET` (PowerShell):
 
 ## 2. Supabase: the database
 
-1. Database → **Extensions** → turn on **postgis**.
+1. Do **not** turn on postgis in Database → Extensions: Supabase would put it in its `extensions` schema, where our
+   tables cannot find it. The first deploy adds it to the `public` schema by itself.
 2. Project Settings → **Data API** → turn **off** "Enable Data API". KaamSet never uses it.
 3. Click **Connect** (top of the project) → **Session pooler**. Copy the address. It looks like
    `postgresql://postgres.abcd1234:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres`.
