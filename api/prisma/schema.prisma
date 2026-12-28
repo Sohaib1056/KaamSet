@@ -4,10 +4,13 @@
 // Rules Prisma cannot express (check constraints, the double-booking guard) live in the migration SQL.
 
 generator client {
-  provider        = "prisma-client"
-  output          = "../src/generated/prisma"
-  moduleFormat    = "esm"
-  previewFeatures = ["postgresqlExtensions"]
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  // Explicit, so the Docker build (which generates before tsconfig.json is copied) imports .js like Node needs.
+  importFileExtension    = "js"
+  generatedFileExtension = "ts"
+  previewFeatures        = ["postgresqlExtensions"]
 }
 
 datasource db {
@@ -159,23 +162,23 @@ enum AlertLanguage {
 // ───────────────────────── People and access ─────────────────────────
 
 model User {
-  id           String     @id @default(uuid(7)) @db.Uuid
+  id           String                                 @id @default(uuid(7)) @db.Uuid
   /// Sign-in name, stored in lower case.
-  email        String     @unique
+  email        String                                 @unique
   /// For contact only (03XXXXXXXXX); no SMS codes for now.
-  phone        String?    @unique
-  passwordHash String     @map("password_hash")
+  phone        String?                                @unique
+  passwordHash String                                 @map("password_hash")
   name         String
   role         Role
-  status       UserStatus @default(active)
-  statusReason String?    @map("status_reason")
+  status       UserStatus                             @default(active)
+  statusReason String?                                @map("status_reason")
   /// Home area of a customer; vendors keep theirs on VendorProfile.
-  areaId       String?    @map("area_id") @db.Uuid
+  areaId       String?                                @map("area_id") @db.Uuid
   /// Exact home of a customer, set on the map; private (finds professionals near home).
   location     Unsupported("geography(Point, 4326)")?
-  lastSeenAt   DateTime?  @map("last_seen_at") @db.Timestamptz(3)
-  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  lastSeenAt   DateTime?                              @map("last_seen_at") @db.Timestamptz(3)
+  createdAt    DateTime                               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime                               @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   area          Area?               @relation(fields: [areaId], references: [id])
   vendor        VendorProfile?
@@ -536,8 +539,8 @@ model Booking {
   address       String
   /// The pin of the visit (the customer's home unless moved), shared with the vendor once accepted. Plain
   /// numbers: nothing searches by it, and the vendor view reads it without a spatial query.
-  pinLat        Float?    @map("pin_lat")
-  pinLng        Float?    @map("pin_lng")
+  pinLat        Float?        @map("pin_lat")
+  pinLng        Float?        @map("pin_lng")
   details       String
   visitStart    DateTime      @map("visit_start") @db.Timestamptz(3)
   visitEnd      DateTime      @map("visit_end") @db.Timestamptz(3)
