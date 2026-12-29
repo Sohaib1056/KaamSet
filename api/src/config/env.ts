@@ -30,7 +30,9 @@ export const envSchema = z.object({
   R2_PHOTOS_BUCKET: z.string().min(1).default('kaamset-photos'),
   R2_PRIVATE_BUCKET: z.string().min(1).default('kaamset-private'),
 
-  // Email. SMTP_URL is smtp://user:password@host:587 (needed in production); without it emails go to the log.
+  // Email: BREVO_API_KEY (Brevo over HTTPS, for hosts that block SMTP such as Railway) or SMTP_URL
+  // (smtp://user:password@host:587). Production needs one; without either, emails go to the log.
+  BREVO_API_KEY: optional,
   SMTP_URL: optional.pipe(z.url({ protocol: /^smtps?$/ }).optional()),
   MAIL_FROM: z.string().min(3).default('KaamSet <no-reply@kaamset.pk>'),
   /** Where Contact Us messages go. */

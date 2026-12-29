@@ -70,7 +70,7 @@ Make one long random secret for `PROXY_SECRET` (PowerShell):
    R2_SECRET_ACCESS_KEY=
    R2_PHOTOS_BUCKET=kaamset-photos
    R2_PRIVATE_BUCKET=kaamset-private
-   SMTP_URL=smtp://USER:PASSWORD@smtp-relay.brevo.com:587
+   BREVO_API_KEY=xkeysib-...   (Brevo > SMTP & API > API Keys; Railway blocks SMTP ports, so not SMTP_URL)
    MAIL_FROM=KaamSet <no-reply@kaamset.pk>
    SUPPORT_EMAIL=support@kaamset.pk
    SENTRY_DSN=
