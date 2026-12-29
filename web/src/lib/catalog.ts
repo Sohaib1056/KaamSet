@@ -8,7 +8,7 @@ export { replyTime } from "./vendor-cards";
  * Public data from the KaamSet API, read on the server and cached for a few minutes.
  * Used by the public pages: home, services, find professionals and profiles.
  */
-const API = process.env.API_URL ?? "http://localhost:4000";
+const API = (process.env.API_URL ?? "http://localhost:4000").trim().replace(/\/+$/, "");
 
 async function get<T>(path: string): Promise<T | null> {
   // The API answers only the website: the shared secret goes with every call (see src/proxy.ts).

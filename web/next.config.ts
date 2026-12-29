@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 /** Where the KaamSet API runs. The browser only talks to this site; Next forwards /api/v1 there. */
-const apiUrl = process.env.API_URL ?? "http://localhost:4000";
+// A trailing slash (https://api.example.com/) would make //api/v1 paths the API does not know.
+const apiUrl = (process.env.API_URL ?? "http://localhost:4000").trim().replace(/\/+$/, "");
 /** On the live site photos come from the R2 public bucket: its host name, set when the site is built. */
 const photosHost = process.env.PHOTOS_HOST;
 
