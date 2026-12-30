@@ -292,18 +292,18 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-forest via-[#145c32] to-primary text-white max-md:rounded-b-[28px] md:-mt-[84px]">
         <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 -right-16 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <div className="container-page relative pb-20 pt-6 text-center md:pb-24 md:pt-[124px]">
+        <div className="container-page relative pb-16 pt-4 text-center md:pb-24 md:pt-[124px]">
           <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac] max-md:hidden">KaamSet</p>
           <h1 className="mx-auto mt-2 max-w-3xl text-[24px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[42px]">
             {activeCategory ? `${activeCategory.name} professionals` : "Find a professional"}
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/85 md:text-[17px]">
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/85 max-md:hidden md:text-[17px]">
             Compare ratings and reviews, then book the right one.
           </p>
-          <div className="mx-auto mt-7 flex max-w-3xl flex-col gap-2 rounded-3xl bg-white p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
+          <div className="mx-auto mt-4 flex max-w-3xl flex-col gap-1 rounded-3xl bg-white p-1.5 md:mt-7 md:gap-2 md:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
             <label className="relative flex-1">
               <span className="sr-only">Search</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
@@ -361,7 +361,24 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
         </div>
       </div>
 
-      <div className="container-page py-8 lg:py-10">
+      <div className="container-page py-5 md:py-8 lg:py-10">
+        {/* Phones: services as chips to tap, as in an app */}
+        <div className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+          {[{ slug: "", name: "All" }, ...categories].map((c) => (
+            <button
+              key={c.slug || "all"}
+              type="button"
+              onClick={() => setCategory(c.slug)}
+              aria-pressed={category === c.slug}
+              className={cn(
+                "h-9 shrink-0 rounded-full border px-4 text-[14px] font-semibold transition",
+                category === c.slug ? "border-primary bg-primary text-white" : "border-line bg-white text-ink active:bg-mint",
+              )}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[15px] text-muted">
             <span className="font-bold text-ink">{results.length}</span> professionals found
@@ -452,7 +469,7 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
       </div>
 
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-16 z-40 px-3 md:bottom-5">
+        <div className="fixed inset-x-0 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 px-3 md:bottom-5">
           <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-2xl border-2 border-primary/30 bg-white p-3 shadow-[0_18px_40px_-14px_rgba(17,43,32,0.5)]">
             <div className="flex -space-x-2">
               {compare.map((id) => {

@@ -65,7 +65,7 @@ export default async function BecomeVendorPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br max-md:rounded-b-[28px] md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
         <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 right-1/3 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden />
         <div className="container-page relative grid items-center gap-10 pb-10 pt-6 md:pb-12 md:pt-[124px] lg:grid-cols-[1.15fr_1fr]">

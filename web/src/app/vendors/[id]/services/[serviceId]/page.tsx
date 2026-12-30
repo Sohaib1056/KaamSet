@@ -71,9 +71,9 @@ async function ServiceDetails({ params }: { params: PageProps<"/vendors/[id]/ser
   const others = v.services.filter((x) => x.id !== s.id);
 
   return (
-    <div className="container-page py-6 md:py-10">
+    <div className="container-page py-6 max-md:pb-24 max-md:pt-4 md:py-10">
       <ViewTracker vendor={v.id} service={s.id} />
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[14px] font-medium text-ink/80">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap max-md:hidden items-center gap-1 text-[14px] font-medium text-ink/80">
         <Link href="/services" className="hover:text-primary">Services</Link>
         <ChevronRight className="size-4" />
         {category && (
@@ -85,10 +85,10 @@ async function ServiceDetails({ params }: { params: PageProps<"/vendors/[id]/ser
         <Link href={`/vendors/${v.id}`} className="hover:text-primary">{v.name}</Link>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_380px]">
-        <div className="min-w-0 space-y-6">
-          <section>
-            <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[38px]">{s.title}</h1>
+      <div className="mt-4 grid gap-8 max-md:mt-0 lg:grid-cols-[1fr_380px]">
+        <div className="min-w-0 space-y-6 max-md:flex max-md:flex-col max-md:gap-5 max-md:space-y-0">
+          <section className="max-md:order-2">
+            <h1 className="text-[23px] font-extrabold sm:text-[28px] leading-tight tracking-tight text-ink md:text-[38px]">{s.title}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink/85">
               <Rating value={v.rating} count={v.reviews} />
               <span className="inline-flex items-center gap-1"><MapPin className="size-4" /> {v.area}, {v.city}</span>
@@ -96,7 +96,7 @@ async function ServiceDetails({ params }: { params: PageProps<"/vendors/[id]/ser
             </div>
           </section>
 
-          <div className="relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl bg-mint">
+          <div className="relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl bg-mint max-md:order-1 max-md:aspect-[16/10]">
             <Photo src={unsplash(photo, 800)} fallbackSrc={artFor(v.category)} alt={`${s.title} by ${v.name}`} fill sizes="(min-width:640px) 520px, 100vw" className="object-cover" priority />
           </div>
 
@@ -217,12 +217,21 @@ async function ServiceDetails({ params }: { params: PageProps<"/vendors/[id]/ser
             </section>
           )}
 
-          <Link href={`/vendors/${v.id}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink/80 hover:text-primary">
+          <Link href={`/vendors/${v.id}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink/80 hover:text-primary max-md:hidden">
             <ArrowLeft className="size-4" /> Back to {v.name}&apos;s profile
           </Link>
         </div>
 
-        <aside>
+        {/* Phones: the booking button stays in reach, above the tabs */}
+        <div className="fixed inset-x-0 bottom-[calc(63px+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur md:hidden">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15px] font-bold text-ink">{s.title}</span>
+            <span className="block truncate text-[12px] text-muted">by {v.name}</span>
+          </span>
+          <a href="#book" className="inline-flex h-11 items-center rounded-xl bg-primary px-6 text-[15px] font-bold text-white active:bg-primary-hover">Book Visit</a>
+        </div>
+
+        <aside id="book" className="scroll-mt-20">
           <div className="lg:sticky lg:top-24">
             <ContactCard vendorId={v.id} vendorName={v.name} replyTime={v.replyTime} serviceId={s.id} />
           </div>

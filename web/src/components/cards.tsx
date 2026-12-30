@@ -75,29 +75,30 @@ export function AccountTypeTag({ business, className }: { business?: string | nu
 
 /** Larger card for search results. */
 export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compared?: boolean; onCompare?: () => void }) {
+  // Phones: photo beside the details, actions underneath, as in an app list.
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 transition hover:shadow-lg hover:shadow-ink/5 sm:flex-row">
-      <Link href={`/vendors/${v.id}`} className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-mint sm:size-36">
-        <Photo src={unsplash(v.photo, 400)} alt={v.name} fill sizes="(max-width: 640px) 100vw, 144px" className="object-cover" />
+    <article className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-3 gap-y-3 rounded-2xl border border-line bg-white p-3 transition hover:shadow-lg hover:shadow-ink/5 sm:flex sm:gap-4 sm:p-4">
+      <Link href={`/vendors/${v.id}`} className="relative size-[84px] shrink-0 overflow-hidden rounded-xl bg-mint sm:size-36">
+        <Photo src={unsplash(v.photo, 400)} alt={v.name} fill sizes="(max-width: 640px) 84px, 144px" className="object-cover" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-1">
-          <Link href={`/vendors/${v.id}`} className="text-lg font-bold text-ink hover:text-primary">{v.name}</Link>
+          <Link href={`/vendors/${v.id}`} className="text-[16px] font-bold text-ink hover:text-primary sm:text-lg">{v.name}</Link>
           {v.checks.length > 1 && <Verified />}
         </div>
-        <span className="flex flex-wrap items-center gap-2 text-muted">{v.trade}{v.business ? ` · ${v.business}` : ""} <AccountTypeTag business={v.business} /></span>
+        <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted sm:text-base">{v.trade}{v.business ? ` · ${v.business}` : ""} <AccountTypeTag business={v.business} /></span>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
           <Rating value={v.rating} count={v.reviews} />
           <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden /> {v.area}{v.distanceKm !== undefined && ` · ${v.distanceKm} km away`}</span>
           <span>{v.experience} years experience</span>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 max-sm:hidden">
           {v.checks.map((c) => (
             <span key={c} className="rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-primary">{c}</span>
           ))}
         </div>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-line pt-3 sm:w-40 sm:flex-col sm:items-stretch sm:justify-center sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+      <div className="col-span-2 flex items-center justify-between gap-3 border-t border-line pt-3 sm:w-40 sm:flex-col sm:items-stretch sm:justify-center sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
         <div>
           {v.available ? (
             <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
@@ -128,7 +129,7 @@ export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compar
         )}
         <Link
           href={`/vendors/${v.id}#book`}
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-white hover:bg-primary-hover"
+          className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-white hover:bg-primary-hover sm:h-12"
         >
           Book Visit
         </Link>

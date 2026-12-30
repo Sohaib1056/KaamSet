@@ -40,11 +40,15 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
     <div className="bg-[#f4f6f5] pb-2 md:hidden">
       {/* Where and what */}
       <section className="relative overflow-hidden rounded-b-[30px] bg-forest px-4 pb-12 pt-4 text-white">
-        <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" aria-hidden />
+        {/* Our professionals, fading into the green on the left */}
+        <div className="pointer-events-none absolute right-0 top-0 h-[148px] w-[52%] [mask-image:linear-gradient(to_right,transparent,black_40%)]" aria-hidden>
+          <Image src={images.heroMobile} alt="" fill priority sizes="52vw" className="object-cover object-[70%_20%]" />
+        </div>
         <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold">
           <MapPin className="size-3.5 text-[#86efac]" /> Gujranwala, Pakistan
         </span>
-        <h1 className="relative mt-3 text-[26px] font-extrabold leading-[1.15] tracking-tight">
+        <h1 className="relative mt-3 max-w-[60%] text-[26px] font-extrabold leading-[1.15] tracking-tight">
           What do you need
           <br />
           <span className="text-[#86efac]">done today?</span>
@@ -108,9 +112,8 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
                 Post now <ArrowRight className="size-3.5" />
               </span>
             </div>
-            <div className="absolute inset-y-0 right-0 w-[45%]">
-              <Image src={images.biggerJob} alt="" fill sizes="45vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/20 to-transparent" />
+            <div className="absolute inset-y-3 right-3 w-[36%] overflow-hidden rounded-2xl">
+              <Image src={images.biggerJob} alt="" fill sizes="36vw" className="object-cover" />
             </div>
           </Link>
         </section>
@@ -194,9 +197,10 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
         {/* For professionals */}
         <section className="px-4">
           <Link href="/become-vendor" className="relative flex min-h-[120px] items-center overflow-hidden rounded-3xl bg-forest text-white active:opacity-95">
-            <Image src={images.vendorBanner} alt="" fill sizes="100vw" className="object-cover object-right opacity-60" />
-            <span className="absolute inset-0 bg-gradient-to-r from-forest via-forest/85 to-forest/10" />
-            <span className="relative flex flex-col p-4">
+            <span className="absolute inset-y-3 right-3 w-[36%] overflow-hidden rounded-2xl">
+              <Image src={images.vendorBanner} alt="" fill sizes="36vw" className="object-cover object-right" />
+            </span>
+            <span className="relative flex w-[62%] flex-col p-4">
               <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#86efac]">
                 <UsersRound className="size-3.5" /> For professionals
               </span>

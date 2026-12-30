@@ -212,7 +212,7 @@ export function ServicesExplorer({ categories }: { categories: Category[] }) {
   );
 
   return (
-    <div className="container-page py-10 md:py-14">
+    <div className="container-page py-5 md:py-14">
       <div className="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-10">
         {/* Filters */}
         <aside className={cn("lg:block", panel ? "block" : "hidden")}>
@@ -267,7 +267,7 @@ export function ServicesExplorer({ categories }: { categories: Category[] }) {
           </p>
 
           {list.length ? (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5 xl:grid-cols-3">
               {list.map((c) => (
                 <ServiceCard key={c.slug} c={c} />
               ))}
@@ -304,35 +304,35 @@ function ServiceCard({ c }: { c: Category }) {
   return (
     <Link
       href={`/vendors?category=${c.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_18px_40px_-18px_rgba(17,43,32,0.35)]"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition sm:rounded-3xl duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_18px_40px_-18px_rgba(17,43,32,0.35)]"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-mint">
+      <div className="relative aspect-[4/3] overflow-hidden bg-mint sm:aspect-[16/10]">
         <Image
           src={unsplash(c.image, 700)}
           alt={c.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          sizes="(max-width: 1280px) 50vw, 33vw"
           className="object-cover transition duration-500 group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink">
-            <span className="grid size-9 place-items-center rounded-xl bg-mint text-primary">
+          <h3 className="flex items-center gap-2.5 text-[15px] font-bold leading-tight text-ink sm:text-lg">
+            <span className="grid size-9 place-items-center max-sm:hidden rounded-xl bg-mint text-primary">
               <CategoryIcon name={c.icon} className="size-[18px]" />
             </span>
             {c.name}
           </h3>
           {d && (
-            <span className="inline-flex items-center gap-1 text-sm font-bold text-ink">
+            <span className="inline-flex items-center gap-1 text-sm font-bold text-ink max-sm:hidden">
               <Star className="size-4 fill-star text-star" aria-hidden /> {d.rating}
             </span>
           )}
         </div>
-        {d && <p className="mt-2 text-[15px] leading-6 text-muted">{d.text}</p>}
-        <p className="mt-2 text-sm font-semibold text-ink">{c.vendors} professionals</p>
+        {d && <p className="mt-2 text-[15px] leading-6 text-muted max-sm:hidden">{d.text}</p>}
+        <p className="mt-1 text-[13px] font-semibold text-muted sm:mt-2 sm:text-sm sm:text-ink">{c.vendors} professionals</p>
         {d && (
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-4 flex flex-wrap gap-1.5 max-sm:hidden">
             {d.sameDay && (
               <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-primary">
                 <Clock className="size-3.5" aria-hidden /> Same day
@@ -345,7 +345,7 @@ function ServiceCard({ c }: { c: Category }) {
             ))}
           </div>
         )}
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-bold text-primary">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-bold text-primary max-sm:hidden">
           View professionals <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden />
         </span>
       </div>
