@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DetailHero } from "@/components/app-home";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -67,12 +68,21 @@ function Detail({ booking, onChange, onReload }: { booking: CustomerBooking; onC
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-4">
-      <Link href="/dashboard/bookings" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <DetailHero
+        eyebrow={`Booking ${booking.ref}`}
+        title={booking.service.title}
+        badge={<StatusBadge status={statusLabel[status]} />}
+        facts={[
+          <><CalendarDays className="size-3.5 text-[#86efac]" /> {whenLabel(booking.visitStart)}</>,
+          <><UserRound className="size-3.5 text-[#86efac]" /> {v.name}</>,
+        ]}
+      />
+      <Link href="/dashboard/bookings" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> All bookings
       </Link>
 
       {/* Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-2 max-lg:hidden sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink">{booking.service.title}</h2>

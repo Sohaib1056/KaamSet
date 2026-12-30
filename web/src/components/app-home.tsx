@@ -129,3 +129,22 @@ export function SectionTitle({ title, href, link = "See all" }: { title: string;
 export function Rail({ children }: { children: React.ReactNode }) {
   return <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</div>;
 }
+
+/** Phones: the green top of a detail screen (a booking), under the app bar. Laptops keep their own heading. */
+export function DetailHero({ eyebrow, title, badge, facts }: { eyebrow: string; title: string; badge?: React.ReactNode; facts: React.ReactNode[] }) {
+  return (
+    <section className="relative -mx-4 -mt-4 overflow-hidden rounded-b-[28px] bg-forest px-4 pb-5 pt-4 text-white md:-mx-6 md:px-6 lg:hidden">
+      <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" aria-hidden />
+      <p className="relative text-[12px] font-bold uppercase tracking-[0.12em] text-[#86efac]">{eyebrow}</p>
+      <h2 className="relative mt-1 text-[22px] font-extrabold leading-tight tracking-tight">{title}</h2>
+      {badge && <div className="relative mt-2">{badge}</div>}
+      <div className="relative mt-3 flex flex-wrap gap-2">
+        {facts.filter(Boolean).map((f, i) => (
+          <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[13px] font-semibold">
+            {f}
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+}

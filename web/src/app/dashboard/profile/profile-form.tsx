@@ -7,6 +7,7 @@ import { PinMap, type Point } from "@/components/pin-map";
 import { PhoneField } from "@/components/phone-field";
 import { AccountSecurity } from "@/components/account-security";
 import { CardTitle, LoadState, portalCard, primaryBtn } from "@/components/portal-ui";
+import { Avatar } from "@/components/portal-shell";
 import { api, ApiError } from "@/lib/api";
 import { signIn, signOutTo, useSession } from "@/lib/session";
 import { useApi } from "@/lib/use-api";
@@ -66,6 +67,14 @@ function Editor({ initial, onSaved }: { initial: CustomerProfile; onSaved: (p: C
 
   return (
     <form onSubmit={save} noValidate className="space-y-4" onChange={() => setDone(false)}>
+      {/* Phones: who is signed in, as the top of an app profile */}
+      <section className="-mx-4 -mt-4 rounded-b-[28px] bg-forest px-4 pb-6 pt-5 text-center text-white md:-mx-6 lg:hidden">
+        <div className="flex justify-center">
+          <Avatar name={shownName || "You"} photo={session?.photo} className="size-20 text-[24px] ring-4 ring-white/20" />
+        </div>
+        <p className="mt-3 truncate text-[19px] font-extrabold">{shownName || "Your name"}</p>
+        <p className="truncate text-[13px] text-white/75">{initial.email}</p>
+      </section>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="space-y-4">
           <section className={cn(portalCard, "p-4 md:p-5")}>
@@ -143,7 +152,7 @@ function Editor({ initial, onSaved }: { initial: CustomerProfile; onSaved: (p: C
         </div>
       </div>
 
-      <div className="sticky bottom-20 z-20 flex items-center justify-end gap-3 rounded-2xl border-2 border-primary/20 bg-white/95 p-3 backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-20 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 flex items-center justify-end gap-3 rounded-2xl border-2 border-primary/20 bg-white/95 p-3 backdrop-blur lg:bottom-4">
         {errors.form && <span role="alert" className="mr-auto text-[14px] font-semibold text-danger">{errors.form}</span>}
         {done && (
           <span role="status" className="mr-auto inline-flex items-center gap-1.5 text-[14px] font-semibold text-primary">

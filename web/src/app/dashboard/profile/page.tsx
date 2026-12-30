@@ -10,7 +10,9 @@ export const metadata: Metadata = { title: "My Profile" };
 export default function CustomerProfilePage() {
   return (
     <div className="mx-auto max-w-[1180px]">
-      <PageHeader title="My Profile" subtitle="Your details are shared with a professional only after you book them." />
+      <div className="max-lg:hidden">
+        <PageHeader title="My Profile" subtitle="Your details are shared with a professional only after you book them." />
+      </div>
       <ProfileForm />
     </div>
   );

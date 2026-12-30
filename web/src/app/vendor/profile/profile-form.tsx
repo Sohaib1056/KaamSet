@@ -170,7 +170,7 @@ function Editor({ initial: a, categories, areas, city, onSaved }: { initial: Ven
 
   return (
     <form onSubmit={save} noValidate className="mx-auto max-w-[1180px]">
-      <div className="mb-4">
+      <div className="mb-4 max-lg:hidden">
         <h2 className="text-[26px] font-extrabold tracking-tight text-ink">Your Profile</h2>
         <p className="text-[14px] text-muted">Customers see these details on your public profile.</p>
       </div>
@@ -362,9 +362,10 @@ function Editor({ initial: a, categories, areas, city, onSaved }: { initial: Ven
         </div>
 
         {/* Side column */}
-        <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start">
-          <section className={cn(card, "text-center")}>
-            <div className="relative mx-auto size-24 overflow-hidden rounded-full border-4 border-mint bg-mint">
+        {/* Phones: the photo card is the green top of the screen, as in an app profile */}
+        <aside className="space-y-4 max-xl:order-first xl:sticky xl:top-20 xl:self-start">
+          <section className={cn(card, "text-center", "max-lg:-mx-4 max-lg:-mt-4 max-lg:rounded-none max-lg:rounded-b-[28px] max-lg:border-0 max-lg:bg-forest max-lg:pb-6 max-lg:text-white max-lg:shadow-none md:max-lg:-mx-6")}>
+            <div className="relative mx-auto size-24 overflow-hidden rounded-full border-4 border-mint bg-mint max-lg:border-white/20">
               {photo ? (
                 <Photo key={photo.url} src={photo.url} alt="Your profile photo" fill unoptimized className="object-cover" />
               ) : (
@@ -373,9 +374,9 @@ function Editor({ initial: a, categories, areas, city, onSaved }: { initial: Ven
                 </span>
               )}
             </div>
-            <p className="mt-3 font-bold text-ink">{type === "business" ? business || "Your business" : name || "Your name"}</p>
-            <p className="text-sm text-muted">{categories.find((c) => c.slug === category)?.name}</p>
-            <label className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary">
+            <p className="mt-3 font-bold text-ink max-lg:text-[19px] max-lg:font-extrabold max-lg:text-white">{type === "business" ? business || "Your business" : name || "Your name"}</p>
+            <p className="text-sm text-muted max-lg:text-white/75">{categories.find((c) => c.slug === category)?.name}</p>
+            <label className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary max-lg:rounded-full max-lg:border-0 max-lg:bg-white max-lg:text-forest">
               {uploading ? <Loader2 className="size-4 animate-spin" /> : <Camera className="size-4" />} {uploading ? "Uploading…" : photo ? "Change photo" : "Upload photo"}
               <input
                 id="photo"
@@ -389,11 +390,11 @@ function Editor({ initial: a, categories, areas, city, onSaved }: { initial: Ven
                 }}
               />
             </label>
-            {errors.photo && <p className="mt-2 text-sm font-medium text-danger">{errors.photo}</p>}
-            <p className="mt-2 text-xs text-muted">A clear photo of your face or shop logo. JPG, PNG or WebP, up to 5 MB.</p>
+            {errors.photo && <p className="mt-2 text-sm font-medium text-danger max-lg:rounded-lg max-lg:bg-white max-lg:px-3 max-lg:py-1.5">{errors.photo}</p>}
+            <p className="mt-2 text-xs text-muted max-lg:text-white/65">A clear photo of your face or shop logo. JPG, PNG or WebP, up to 5 MB.</p>
           </section>
 
-          <section className="rounded-xl bg-mint p-4">
+          <section className="rounded-xl bg-mint p-4 max-lg:hidden">
             <p className="flex items-center gap-2 font-bold text-ink">
               <Info className="size-5 text-primary" /> Tips
             </p>
@@ -407,7 +408,7 @@ function Editor({ initial: a, categories, areas, city, onSaved }: { initial: Ven
       </div>
 
       {/* Save bar */}
-      <div className="sticky bottom-20 z-20 mt-4 flex items-center justify-end gap-3 rounded-xl border border-primary/15 bg-white/95 p-3 shadow-[0_10px_30px_-12px_rgba(17,43,32,0.35)] backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-20 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 mt-4 flex items-center justify-end gap-3 rounded-xl border border-primary/15 bg-white/95 p-3 shadow-[0_10px_30px_-12px_rgba(17,43,32,0.35)] backdrop-blur lg:bottom-4">
         {errors.form ? (
           <p id="form" role="alert" className="mr-auto text-sm font-semibold text-danger">{errors.form}</p>
         ) : (

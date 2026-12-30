@@ -22,6 +22,7 @@ import {
   Star,
   X,
 } from "lucide-react";
+import { DetailHero } from "@/components/app-home";
 import { PinMap } from "@/components/pin-map";
 import { CardTitle, LoadState, outlineBtn, portalCard, primaryBtn } from "@/components/portal-ui";
 import { ProblemReport } from "@/components/problem-report";
@@ -85,11 +86,20 @@ function Detail({ job, onChange, onReload }: { job: VendorBooking; onChange: (jo
 
   return (
     <div className="space-y-4">
-      <Link href="/vendor/requests" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <DetailHero
+        eyebrow={`Booking ${job.ref}`}
+        title={job.service.title}
+        badge={<StatusBadge status={statusLabel[status]} />}
+        facts={[
+          <><CalendarDays className="size-3.5 text-[#86efac]" /> {when}</>,
+          <><MapPin className="size-3.5 text-[#86efac]" /> {job.area}</>,
+        ]}
+      />
+      <Link href="/vendor/requests" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> All bookings
       </Link>
 
-      <div>
+      <div className="max-lg:hidden">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink">{job.service.title}</h2>
           <StatusBadge status={statusLabel[status]} />
@@ -246,7 +256,8 @@ function Detail({ job, onChange, onReload }: { job: VendorBooking; onChange: (jo
           </section>
         </div>
 
-        <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start">
+        {/* Phones: the customer and the next step come first, so replying is one tap */}
+        <aside className="space-y-4 max-xl:order-first xl:sticky xl:top-20 xl:self-start">
           {/* Customer */}
           <section className={cn(portalCard, "p-4")}>
             <div className="flex items-center gap-3">
