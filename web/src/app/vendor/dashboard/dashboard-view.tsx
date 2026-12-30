@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Check, ChevronRight, Crown, Eye, FileText, Inbox, Lock, Plus, Star, UserRound, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AppHero, liftedCard, PhotoBanner } from "@/components/app-home";
+import { images } from "@/lib/images";
 import { LoadState } from "@/components/portal-ui";
 import { dayLabel } from "@/lib/bookings";
 import { useApi } from "@/lib/use-api";
@@ -61,18 +63,23 @@ function Home({ d }: { d: VendorDashboard }) {
   return (
     <div className="mx-auto max-w-[1180px] space-y-4">
       {/* Phones: the app home, a greeting and the everyday actions as big buttons */}
-      <section className="-mx-4 -mt-4 rounded-b-[28px] bg-forest px-4 pb-5 pt-4 text-white md:-mx-6 md:px-6 lg:hidden">
-        <Greeting className="text-[24px] text-white" />
-        <p className="truncate text-[14px] text-white/80">{d.business || "Your KaamSet business"} · {plan} plan</p>
-        <div className="mt-4 grid grid-cols-4 gap-2">
+      <div className="lg:hidden">
+        <AppHero photo={images.howVendor} focus="object-[86%_30%]" className="-mx-4 -mt-4 md:-mx-6">
+          <Greeting className="max-w-[62%] text-[24px] leading-tight text-white" />
+          <p className="mt-1 max-w-[60%] truncate text-[14px] text-white/80">{d.business || "Your KaamSet business"}</p>
+          <Link href="/vendor/plan" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">
+            <Crown className="size-3.5 text-[#86efac]" /> {plan} plan <ChevronRight className="size-3.5" />
+          </Link>
+        </AppHero>
+        <nav aria-label="Shortcuts" className={cn(liftedCard, "grid grid-cols-4 py-3")}>
           {quickActions.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/10 px-1 py-3 text-center active:bg-white/20">
-              <span className="grid size-10 place-items-center rounded-xl bg-white text-forest"><Icon className="size-5" /></span>
-              <span className="text-[12px] font-semibold leading-tight">{label}</span>
+            <Link key={href} href={href} className="flex flex-col items-center gap-1.5 text-center active:opacity-70">
+              <span className="grid size-11 place-items-center rounded-2xl bg-mint text-primary"><Icon className="size-5" /></span>
+              <span className="text-[12px] font-semibold leading-tight text-ink">{label}</span>
             </Link>
           ))}
-        </div>
-      </section>
+        </nav>
+      </div>
 
       {/* Welcome */}
       <div className="hidden flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex">
@@ -109,7 +116,7 @@ function Home({ d }: { d: VendorDashboard }) {
             </Link>
           )}
         </div>
-        <ol className="mt-4 flex flex-wrap gap-2">
+        <ol className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
           {setupSteps.map((s, i) => (
             <li key={s.label}>
               <Link
@@ -135,19 +142,24 @@ function Home({ d }: { d: VendorDashboard }) {
         {vendorStats.map((s, i) => {
           const Icon = statIcons[i]!;
           return (
-            <div key={s.label} className={cn(card, "p-4")}>
+            <div key={s.label} className={cn(card, "p-3 sm:p-4")}>
               <div className="flex items-center justify-between">
-                <span className="text-[14px] font-bold text-ink">{s.label}</span>
+                <span className="text-[13px] font-bold text-ink sm:text-[14px]">{s.label}</span>
                 <span className="grid size-7 place-items-center rounded-lg bg-mint text-primary">
                   <Icon className="size-3.5" />
                 </span>
               </div>
-              <p className="mt-2 text-[26px] font-extrabold leading-none text-ink">{s.value}</p>
+              <p className="mt-2 text-[24px] font-extrabold sm:text-[26px] leading-none text-ink">{s.value}</p>
               <p className="mt-1.5 truncate text-[12px] text-ink/80">{s.note}</p>
             </div>
           );
         })}
       </section>
+
+      {/* Phones: customer needs are where new work comes from */}
+      <div className="lg:hidden">
+        <PhotoBanner href="/vendor/jobs" eyebrow="New work near you" title="See what customers need" cta="Find work" photo={images.howCustomer} />
+      </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
         {/* Services */}

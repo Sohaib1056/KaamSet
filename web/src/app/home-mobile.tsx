@@ -1,25 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  CalendarCheck,
-  ChevronRight,
-  HandCoins,
-  Headphones,
-  LayoutGrid,
-  MapPin,
-  Search,
-  SlidersHorizontal,
-  Star,
-  UsersRound,
-} from "lucide-react";
-import { CategoryIcon } from "@/components/category-icon";
+import { BadgeCheck, CalendarCheck, HandCoins, Headphones, MapPin, Search, Star, UsersRound } from "lucide-react";
+import { AppHero, AppSearch, liftedCard, PhotoBanner, Rail, SectionTitle, ServiceTiles } from "@/components/app-home";
 import { Photo } from "@/components/photo";
 import { Verified } from "@/components/ui";
 import type { Category, Vendor } from "@/lib/data";
 import { images } from "@/lib/images";
-import { unsplash } from "@/lib/utils";
+import { cn, unsplash } from "@/lib/utils";
 
 const trust = [
   { icon: BadgeCheck, title: "Checked", text: "pros" },
@@ -39,34 +25,20 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
   return (
     <div className="bg-[#f4f6f5] pb-2 md:hidden">
       {/* Where and what */}
-      <section className="relative overflow-hidden rounded-b-[30px] bg-forest px-4 pb-12 pt-4 text-white">
-        <div className="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        {/* Our professionals, fading into the green on the left */}
-        <div className="pointer-events-none absolute right-0 top-0 h-[148px] w-[52%] [mask-image:linear-gradient(to_right,transparent,black_40%)]" aria-hidden>
-          <Image src={images.heroMobile} alt="" fill priority sizes="52vw" className="object-cover object-[70%_20%]" />
-        </div>
-        <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold">
+      <AppHero>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold">
           <MapPin className="size-3.5 text-[#86efac]" /> Gujranwala, Pakistan
         </span>
-        <h1 className="relative mt-3 max-w-[60%] text-[26px] font-extrabold leading-[1.15] tracking-tight">
+        <h1 className="mt-3 max-w-[60%] text-[26px] font-extrabold leading-[1.15] tracking-tight">
           What do you need
           <br />
           <span className="text-[#86efac]">done today?</span>
         </h1>
-        <Link
-          href="/vendors"
-          className="relative mt-4 flex h-[54px] items-center gap-3 rounded-2xl bg-white pl-4 pr-1.5 text-[15px] text-ink/55 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.7)] active:scale-[0.99]"
-        >
-          <Search className="size-5 shrink-0 text-primary" />
-          <span className="flex-1 truncate">Search plumber, electrician...</span>
-          <span className="grid size-[42px] place-items-center rounded-xl bg-primary text-white">
-            <SlidersHorizontal className="size-[18px]" />
-          </span>
-        </Link>
-      </section>
+        <AppSearch />
+      </AppHero>
 
       {/* Why KaamSet, lifted over the green */}
-      <section className="relative z-10 mx-4 -mt-7 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white py-3 shadow-[0_12px_28px_-18px_rgba(17,43,32,0.55)]">
+      <section className={cn(liftedCard, "mx-4 grid grid-cols-3 divide-x divide-line py-3")}>
         {trust.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-center justify-center gap-2 px-1">
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-primary">
@@ -84,38 +56,12 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
         {/* All services */}
         <section className="px-4">
           <SectionTitle title="Our services" href="/services" />
-          <div className="grid grid-cols-4 gap-x-2 gap-y-4">
-            {categories.slice(0, 7).map((c) => (
-              <Link key={c.slug} href={`/vendors?category=${c.slug}`} className="flex flex-col items-center gap-1.5 text-center active:opacity-70">
-                <span className="grid size-[58px] place-items-center rounded-[18px] border border-line bg-white text-primary shadow-[0_6px_14px_-10px_rgba(17,43,32,0.5)]">
-                  <CategoryIcon name={c.icon} className="size-[26px]" />
-                </span>
-                <span className="line-clamp-2 text-[12px] font-semibold leading-tight text-ink">{c.name}</span>
-              </Link>
-            ))}
-            <Link href="/services" className="flex flex-col items-center gap-1.5 text-center active:opacity-70">
-              <span className="grid size-[58px] place-items-center rounded-[18px] bg-primary text-white shadow-[0_8px_16px_-10px_rgba(21,128,61,0.9)]">
-                <LayoutGrid className="size-[26px]" />
-              </span>
-              <span className="text-[12px] font-semibold leading-tight text-ink">See all</span>
-            </Link>
-          </div>
+          <ServiceTiles categories={categories} />
         </section>
 
         {/* Post a need */}
         <section className="px-4">
-          <Link href="/post-job" className="relative flex min-h-[132px] overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-forest text-white active:opacity-95">
-            <div className="relative z-10 flex w-[62%] flex-col justify-center p-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#86efac]">Not sure who to call?</p>
-              <p className="mt-1 text-[18px] font-extrabold leading-snug">Post your need, get offers</p>
-              <span className="mt-3 inline-flex w-fit items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-forest">
-                Post now <ArrowRight className="size-3.5" />
-              </span>
-            </div>
-            <div className="absolute inset-y-3 right-3 w-[36%] overflow-hidden rounded-2xl">
-              <Image src={images.biggerJob} alt="" fill sizes="36vw" className="object-cover" />
-            </div>
-          </Link>
+          <PhotoBanner href="/post-job" eyebrow="Not sure who to call?" title="Post your need, get offers" cta="Post now" photo={images.biggerJob} />
         </section>
 
         {/* Popular services with photos */}
@@ -196,38 +142,16 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
 
         {/* For professionals */}
         <section className="px-4">
-          <Link href="/become-vendor" className="relative flex min-h-[120px] items-center overflow-hidden rounded-3xl bg-forest text-white active:opacity-95">
-            <span className="absolute inset-y-3 right-3 w-[36%] overflow-hidden rounded-2xl">
-              <Image src={images.vendorBanner} alt="" fill sizes="36vw" className="object-cover object-right" />
-            </span>
-            <span className="relative flex w-[62%] flex-col p-4">
-              <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#86efac]">
-                <UsersRound className="size-3.5" /> For professionals
-              </span>
-              <span className="mt-1 text-[18px] font-extrabold leading-snug">Get customers near you</span>
-              <span className="mt-2 inline-flex w-fit items-center gap-1 text-[13px] font-bold text-white/90">
-                Join KaamSet free <ChevronRight className="size-4" />
-              </span>
-            </span>
-          </Link>
+          <PhotoBanner
+            href="/become-vendor"
+            tone="forest"
+            eyebrow={<><UsersRound className="size-3.5" /> For professionals</>}
+            title="Get customers near you"
+            cta="Join free"
+            photo={images.vendorBanner}
+          />
         </section>
       </div>
-    </div>
-  );
-}
-
-/** A row of cards to swipe sideways. */
-function Rail({ children }: { children: React.ReactNode }) {
-  return <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</div>;
-}
-
-function SectionTitle({ title, href }: { title: string; href: string }) {
-  return (
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-[18px] font-extrabold tracking-tight text-ink">{title}</h2>
-      <Link href={href} className="flex items-center text-[13px] font-bold text-primary">
-        See all <ChevronRight className="size-4" />
-      </Link>
     </div>
   );
 }

@@ -48,7 +48,7 @@ export function HomeOverview({ children }: { children: ReactNode }) {
               {next.vendor.name} · {dayLabel(next.visitStart)}, {timeLabel(next.visitStart)} · {next.area}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 max-md:[&>a]:flex-1 max-md:[&>a]:justify-center">
             <Link href={`/dashboard/messages?with=${next.vendor.id}`} className="inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-white/30 px-4 text-[14px] font-bold text-white transition hover:bg-white/10">
               <MessageCircle className="size-4" /> Message
             </Link>
@@ -62,10 +62,10 @@ export function HomeOverview({ children }: { children: ReactNode }) {
       {/* Stats */}
       <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {stats.map(({ icon: Icon, label, value, href }) => (
-          <Link key={label} href={href} className={cn(portalCard, "flex items-center gap-3 p-4 transition hover:border-primary/50")}>
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-primary"><Icon className="size-5" /></span>
+          <Link key={label} href={href} className={cn(portalCard, "flex items-center gap-3 p-3 transition sm:p-4 hover:border-primary/50")}>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-primary sm:size-11"><Icon className="size-5" /></span>
             <span className="min-w-0">
-              <span className="block text-[24px] font-extrabold leading-none text-ink">{value}</span>
+              <span className="block text-[22px] sm:text-[24px] font-extrabold leading-none text-ink">{value}</span>
               <span className="mt-1 block text-[13px] font-semibold text-ink/80">{label}</span>
             </span>
           </Link>

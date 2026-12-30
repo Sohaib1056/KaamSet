@@ -1,10 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Globe, LogOut } from "lucide-react";
+import { ChevronRight, CircleHelp, FileText, Globe, LogOut, Mail, ShieldCheck, UserRoundPen } from "lucide-react";
 import { Avatar, Count, type PortalConfig } from "@/components/portal-shell";
 import { useNotices } from "@/lib/notifications";
 import { signOutTo, useSession } from "@/lib/session";
+
+/** The website's footer links: phones have no footer. */
+const help = [
+  { href: "/", label: "KaamSet website", icon: Globe },
+  { href: "/faq", label: "Help and FAQ", icon: CircleHelp },
+  { href: "/contact", label: "Contact us", icon: Mail },
+  { href: "/privacy", label: "Privacy policy", icon: ShieldCheck },
+  { href: "/terms", label: "Terms of use", icon: FileText },
+];
 
 /**
  * The app's Account tab: who is signed in and every page of the portal as a list, as in a phone app.
@@ -20,15 +29,18 @@ export function AppAccount({ config }: { config: PortalConfig }) {
 
   return (
     <div className="mx-auto max-w-[560px] space-y-4">
-      <Link href={config.profileHref} className="flex items-center gap-3.5 rounded-2xl bg-forest p-4 text-white shadow-[0_14px_30px_-18px_rgba(14,59,36,0.9)] active:opacity-95">
-        <Avatar name={name} photo={session?.photo} className="size-14 text-[18px] ring-white/25" />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[18px] font-extrabold tracking-tight">{name}</span>
-          <span className="block truncate text-[13px] text-white/80">{session?.email}</span>
-          <span className="mt-1 inline-block text-[13px] font-bold text-[#86efac]">View and edit profile</span>
-        </span>
-        <ChevronRight className="size-5 text-white/70" />
-      </Link>
+      {/* Profile, as the top of an app's account screen */}
+      <section className="relative -mx-4 -mt-4 overflow-hidden rounded-b-[30px] bg-forest px-4 pb-6 pt-6 text-center text-white md:-mx-6">
+        <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" aria-hidden />
+        <div className="relative flex justify-center">
+          <Avatar name={name} photo={session?.photo} className="size-20 text-[24px] ring-4 ring-white/20" />
+        </div>
+        <p className="relative mt-3 truncate text-[20px] font-extrabold tracking-tight">{name}</p>
+        <p className="relative truncate text-[13px] text-white/75">{session?.email}</p>
+        <Link href={config.profileHref} className="relative mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-bold text-forest active:bg-mint">
+          <UserRoundPen className="size-4" /> Edit profile
+        </Link>
+      </section>
 
       {groups.map((g, n) => (
         <ul key={n} className="overflow-hidden rounded-2xl border border-line bg-white">
@@ -50,16 +62,22 @@ export function AppAccount({ config }: { config: PortalConfig }) {
         </ul>
       ))}
 
+      <p className="px-1 pt-1 text-[12px] font-bold uppercase tracking-[0.1em] text-ink/50">Help and info</p>
       <ul className="overflow-hidden rounded-2xl border border-line bg-white">
-        <li className="border-b border-line">
-          <Link href="/" className="flex h-[58px] items-center gap-3.5 px-4 transition active:bg-mint">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gray-100 text-ink/75">
-              <Globe className="size-[18px]" />
-            </span>
-            <span className="flex-1 text-[15px] font-semibold text-ink">KaamSet website</span>
-            <ChevronRight className="size-5 text-ink/35" />
-          </Link>
-        </li>
+        {help.map(({ href, label, icon: Icon }) => (
+          <li key={href} className="border-b border-line last:border-b-0">
+            <Link href={href} className="flex h-[54px] items-center gap-3.5 px-4 transition active:bg-mint">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gray-100 text-ink/75">
+                <Icon className="size-[18px]" />
+              </span>
+              <span className="flex-1 text-[15px] font-semibold text-ink">{label}</span>
+              <ChevronRight className="size-5 text-ink/35" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="overflow-hidden rounded-2xl border border-line bg-white">
         <li>
           <button type="button" onClick={() => signOutTo("/")} className="flex h-[58px] w-full items-center gap-3.5 px-4 text-left transition active:bg-red-50">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600">
