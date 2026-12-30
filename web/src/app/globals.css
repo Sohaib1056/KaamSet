@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Opened as the installed app (home screen or Play Store), not in a browser tab. */
+@custom-variant standalone (@media (display-mode: standalone));
+
 /* KaamSet brand tokens (from the KaamSet Brand & UI Guide) */
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;

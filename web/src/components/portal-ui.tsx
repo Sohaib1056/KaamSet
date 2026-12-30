@@ -10,7 +10,8 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
   return (
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink">{title}</h2>
+        {/* On phones the app bar above already shows the title. */}
+        <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink max-lg:sr-only">{title}</h2>
         {subtitle && <p className="mt-0.5 text-[14px] text-ink/80">{subtitle}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}

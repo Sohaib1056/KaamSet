@@ -1,6 +1,7 @@
 "use client";
 
-import { CalendarCheck, ClipboardList, FileText, Heart, House, MessageCircle, Search, SquarePen, UserRound } from "lucide-react";
+import { CalendarCheck, CircleUserRound, ClipboardList, FileText, Heart, House, MessageCircle, Plus, Search, SquarePen, UserRound } from "lucide-react";
+import { AppAccount } from "@/components/app-account";
 import { PortalShell, type PortalConfig } from "@/components/portal-shell";
 
 const home = { href: "/dashboard", label: "Home", icon: House };
@@ -27,7 +28,16 @@ const config: PortalConfig = {
     [{ href: "/vendors", label: "Find professionals", icon: Search }, profile],
   ],
   mobileBar: [home, bookings, messages, profile],
+  app: {
+    tabs: [home, bookings, messages, { href: "/dashboard/account", label: "Account", icon: CircleUserRound }],
+    action: { href: "/dashboard/post-job", label: "Post your need", short: "Post Need", icon: Plus },
+  },
 };
+
+/** The Account tab of the app. */
+export function CustomerAccount() {
+  return <AppAccount config={config} />;
+}
 
 export function CustomerShell({ children }: { children: React.ReactNode }) {
   return <PortalShell config={config}>{children}</PortalShell>;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, HandCoins, MessageCircle, Search, ShieldCheck, SquarePen } from "lucide-react";
+import { ChevronRight, Clock, HandCoins, LayoutGrid, MessageCircle, Search, ShieldCheck, SquarePen } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
 import { portalCard, primaryBtn, outlineBtn } from "@/components/portal-ui";
 import { listCategories } from "@/lib/catalog";
@@ -18,7 +18,46 @@ export default async function CustomerHome() {
   const categories = await listCategories();
   return (
     <div className="mx-auto max-w-[1180px] space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Phones: the app home, a greeting, search and the services as big icons */}
+      <section className="-mx-4 -mt-4 space-y-4 rounded-b-[28px] bg-forest px-4 pb-5 pt-4 text-white md:-mx-6 md:px-6 lg:hidden">
+        <div>
+          <Greeting className="text-[24px] text-white" />
+          <p className="text-[14px] text-white/80">What do you need done today?</p>
+        </div>
+        <Link href="/vendors" className="flex h-[52px] items-center gap-3 rounded-2xl bg-white px-4 text-[15px] text-ink/60 shadow-[0_10px_24px_-14px_rgba(0,0,0,0.6)] active:scale-[0.99]">
+          <Search className="size-5 text-primary" /> Search plumber, electrician, AC...
+        </Link>
+      </section>
+
+      <section className="lg:hidden">
+        <div className="mb-2.5 flex items-center justify-between">
+          <h3 className="text-[17px] font-extrabold tracking-tight text-ink">Services</h3>
+          <Link href="/vendors" className="flex items-center text-[14px] font-bold text-primary">See all <ChevronRight className="size-4" /></Link>
+        </div>
+        <div className="grid grid-cols-4 gap-x-2 gap-y-3 rounded-2xl border border-line bg-white p-3 sm:grid-cols-6">
+          {categories.slice(0, 7).map((c) => (
+            <Link key={c.slug} href={`/vendors?category=${c.slug}`} className="flex flex-col items-center gap-1.5 text-center active:opacity-70">
+              <span className="grid size-[52px] place-items-center rounded-2xl bg-mint text-primary"><CategoryIcon name={c.icon} className="size-6" /></span>
+              <span className="line-clamp-2 text-[12px] font-semibold leading-tight text-ink">{c.name}</span>
+            </Link>
+          ))}
+          <Link href="/vendors" className="flex flex-col items-center gap-1.5 text-center active:opacity-70">
+            <span className="grid size-[52px] place-items-center rounded-2xl bg-gray-100 text-ink/70"><LayoutGrid className="size-6" /></span>
+            <span className="text-[12px] font-semibold leading-tight text-ink">All</span>
+          </Link>
+        </div>
+      </section>
+
+      <Link href="/dashboard/post-job" className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-primary/40 bg-mint p-3.5 active:opacity-90 lg:hidden">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white"><SquarePen className="size-5" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-bold text-ink">Not sure who to call?</span>
+          <span className="block text-[13px] text-ink/75">Post your need and professionals send you offers.</span>
+        </span>
+        <ChevronRight className="size-5 text-primary" />
+      </Link>
+
+      <div className="hidden flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex">
         <div>
           <Greeting />
           <p className="text-[14px] text-ink/80">Book trusted professionals near you and keep track of every job here.</p>
@@ -31,7 +70,7 @@ export default async function CustomerHome() {
 
       <HomeOverview>
         {/* How it works */}
-        <aside className={cn(portalCard, "p-4")}>
+        <aside className={cn(portalCard, "hidden p-4 lg:block")}>
           <h3 className="text-[18px] font-extrabold tracking-tight text-ink">How KaamSet Works</h3>
           <ul className="mt-3 space-y-3">
             {[
@@ -57,8 +96,8 @@ export default async function CustomerHome() {
 
       <NearHome />
 
-      {/* Popular services */}
-      <section>
+      {/* Popular services (phones have them at the top) */}
+      <section className="hidden lg:block">
         <h3 className="mb-3 text-[18px] font-extrabold tracking-tight text-ink">Book a Service</h3>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
           {categories.slice(0, 6).map((c) => (

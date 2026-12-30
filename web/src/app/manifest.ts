@@ -7,7 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "KaamSet: Trusted local professionals",
     short_name: "KaamSet",
     description: "Book verified plumbers, electricians, AC technicians and more in Gujranwala.",
-    start_url: "/",
+    // The app opens on its own start screen, or straight in the portal when signed in.
+    start_url: "/app",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

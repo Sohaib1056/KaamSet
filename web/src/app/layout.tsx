@@ -40,7 +40,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Suspense fallback={null}>
           <PublicOnly>
-            <SiteFooter />
+            {/* The installed app is for using KaamSet, not reading about it: no footer. */}
+            <div className="standalone:hidden">
+              <SiteFooter />
+            </div>
             <BottomNav />
           </PublicOnly>
         </Suspense>

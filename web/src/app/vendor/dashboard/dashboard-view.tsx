@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Crown, Eye, Inbox, Lock, Plus, Star, UserRound, Wrench } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Check, ChevronRight, Crown, Eye, FileText, Inbox, Lock, Plus, Star, UserRound, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LoadState } from "@/components/portal-ui";
 import { dayLabel } from "@/lib/bookings";
@@ -19,6 +19,14 @@ const statusTone: Record<ServiceStatus, string> = {
   "Changes needed": "bg-warning-soft text-amber-800",
   Paused: "bg-gray-100 text-ink/80",
 };
+
+/** The phone home screen's big buttons. */
+const quickActions = [
+  { href: "/vendor/requests", label: "Bookings", icon: Inbox },
+  { href: "/vendor/quotes", label: "Quotes", icon: FileText },
+  { href: "/vendor/jobs", label: "Find Work", icon: BriefcaseBusiness },
+  { href: "/vendor/services/new", label: "Add Service", icon: Plus },
+];
 
 const rank: Record<PlanName, number> = { Basic: 0, Verified: 1, Featured: 2 };
 const memberSince = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Karachi" });
@@ -52,8 +60,22 @@ function Home({ d }: { d: VendorDashboard }) {
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-4">
+      {/* Phones: the app home, a greeting and the everyday actions as big buttons */}
+      <section className="-mx-4 -mt-4 rounded-b-[28px] bg-forest px-4 pb-5 pt-4 text-white md:-mx-6 md:px-6 lg:hidden">
+        <Greeting className="text-[24px] text-white" />
+        <p className="truncate text-[14px] text-white/80">{d.business || "Your KaamSet business"} · {plan} plan</p>
+        <div className="mt-4 grid grid-cols-4 gap-2">
+          {quickActions.map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/10 px-1 py-3 text-center active:bg-white/20">
+              <span className="grid size-10 place-items-center rounded-xl bg-white text-forest"><Icon className="size-5" /></span>
+              <span className="text-[12px] font-semibold leading-tight">{label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Welcome */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="hidden flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex">
         <div>
           <Greeting />
           <p className="text-[14px] text-ink/80">

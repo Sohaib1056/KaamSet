@@ -1,6 +1,7 @@
 "use client";
 
-import { BarChart3, BriefcaseBusiness, Crown, FileText, House, Images, Inbox, MessageCircle, Settings, ShieldCheck, Star, UserRound, Wallet, Wrench } from "lucide-react";
+import { BarChart3, BriefcaseBusiness, CircleUserRound, Crown, FileText, House, Images, Inbox, MessageCircle, Settings, ShieldCheck, Star, UserRound, Wallet, Wrench } from "lucide-react";
+import { AppAccount } from "@/components/app-account";
 import { PortalShell, type PortalConfig } from "@/components/portal-shell";
 
 const home = { href: "/vendor/dashboard", label: "Home", icon: House };
@@ -30,7 +31,16 @@ const config: PortalConfig = {
     [messages, { href: "/vendor/earnings", label: "Earnings", icon: Wallet }, { href: "/vendor/analytics", label: "Analytics", icon: BarChart3 }, { href: "/vendor/reviews", label: "Reviews", icon: Star }, { href: "/vendor/settings", label: "Settings", icon: Settings }],
   ],
   mobileBar: [home, bookings, services, messages],
+  app: {
+    tabs: [home, bookings, messages, { href: "/vendor/account", label: "Account", icon: CircleUserRound }],
+    action: { href: "/vendor/jobs", label: "Customer needs", short: "Find Work", icon: BriefcaseBusiness },
+  },
 };
+
+/** The Account tab of the app. */
+export function VendorAccount() {
+  return <AppAccount config={config} />;
+}
 
 export function VendorShell({ children }: { children: React.ReactNode }) {
   return <PortalShell config={config}>{children}</PortalShell>;
