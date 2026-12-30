@@ -122,7 +122,8 @@ export function SiteHeader({ categories }: { categories: Category[] }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 px-3 pt-3 md:px-5 md:pt-4">
+      {/* Phones use the app bar (PublicAppBar) instead. */}
+      <header className="sticky top-0 z-40 px-3 pt-3 max-md:hidden md:px-5 md:pt-4">
         {/* Floating pill bar */}
         <div
           className={cn(

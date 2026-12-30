@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BottomNav } from "@/components/bottom-nav";
+import { PublicAppBar } from "@/components/public-app-bar";
 import { PublicOnly } from "@/components/public-only";
 import { InstallApp } from "@/components/install-app";
 import { listCategories } from "@/lib/catalog";
@@ -35,15 +36,18 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <PublicOnly>
             <SiteHeader categories={categories} />
+            <PublicAppBar />
           </PublicOnly>
         </Suspense>
         <main className="flex-1">{children}</main>
         <Suspense fallback={null}>
           <PublicOnly>
-            {/* The installed app is for using KaamSet, not reading about it: no footer. */}
-            <div className="standalone:hidden">
+            {/* Phones and the installed app work like an app: no footer (its links are on the Account tab). */}
+            <div className="max-md:hidden standalone:hidden">
               <SiteFooter />
             </div>
+            {/* Room under the page for the tab bar on phones */}
+            <div className="h-[calc(84px+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
             <BottomNav />
           </PublicOnly>
         </Suspense>

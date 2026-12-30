@@ -17,6 +17,7 @@ import { listCategories, listCities, listVendors } from "@/lib/catalog";
 import { images } from "@/lib/images";
 import { cn, unsplash } from "@/lib/utils";
 import { Photo } from "@/components/photo";
+import { HomeMobile } from "./home-mobile";
 
 const steps = [
   {
@@ -113,6 +114,9 @@ export default async function Home() {
 
   return (
     <>
+      <HomeMobile categories={categories} vendors={vendors} />
+      {/* Tablets and laptops: the website home */}
+      <div className="max-md:hidden">
       {/* Hero: the banner image carries the headline; only the search bar sits on top of it */}
       <section className="relative bg-[#0f3d1f] lg:-mt-[84px]">
         <h1 className="sr-only">
@@ -496,6 +500,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

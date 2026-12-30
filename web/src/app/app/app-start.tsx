@@ -4,9 +4,19 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BadgeCheck, HandCoins, Loader2, Search, Store } from "lucide-react";
+import { BadgeCheck, ChevronRight, CircleHelp, FileText, HandCoins, Info, Loader2, Mail, Search, ShieldCheck, Store } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 import { portalHome, useSession } from "@/lib/session";
+
+/** The website's footer links, for phones where the app has no footer. */
+const helpLinks = [
+  { href: "/how-it-works", label: "How KaamSet works", icon: Info },
+  { href: "/become-vendor", label: "Become a vendor", icon: Store },
+  { href: "/faq", label: "Help and FAQ", icon: CircleHelp },
+  { href: "/contact", label: "Contact us", icon: Mail },
+  { href: "/privacy", label: "Privacy policy", icon: ShieldCheck },
+  { href: "/terms", label: "Terms of use", icon: FileText },
+];
 
 const points = [
   { icon: BadgeCheck, text: "Professionals checked by our team" },
@@ -24,14 +34,15 @@ export function AppStart() {
 
   if (!ready || session) {
     return (
-      <div className="grid min-h-dvh place-items-center bg-forest">
+      <div className="grid min-h-[calc(100dvh-84px)] place-items-center bg-forest md:min-h-[70vh]">
         <Loader2 className="size-8 animate-spin text-white" aria-label="Loading" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-forest text-white">
+    <div className="bg-[#f5f7f6]">
+    <div className="flex min-h-[calc(100dvh-84px)] flex-col rounded-b-[32px] bg-forest text-white md:min-h-0 md:pb-6">
       <div className="relative h-[42dvh] min-h-[260px] overflow-hidden rounded-b-[32px]">
         <Image src="/images/hero-mobile.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-forest/30 via-forest/10 to-forest" />
@@ -69,6 +80,21 @@ export function AppStart() {
           </div>
         </div>
       </div>
+    </div>
+
+      <nav aria-label="Help" className="mx-auto max-w-[480px] px-4 py-5">
+        <ul className="overflow-hidden rounded-2xl border border-line bg-white">
+          {helpLinks.map(({ href, label, icon: Icon }) => (
+            <li key={href} className="border-b border-line last:border-b-0">
+              <Link href={href} className="flex h-[54px] items-center gap-3.5 px-4 active:bg-mint">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-mint text-primary"><Icon className="size-[17px]" /></span>
+                <span className="flex-1 text-[15px] font-semibold text-ink">{label}</span>
+                <ChevronRight className="size-5 text-ink/35" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }

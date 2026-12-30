@@ -179,21 +179,23 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
   );
 }
 
-/** The app's tab bar: two tabs, the round centre action, two tabs. */
-function AppTabs({
+/** The app's tab bar: two tabs, the round centre action, two tabs. Hidden from laptops up, or from `hideFrom`. */
+export function AppTabs({
   tabs,
   action,
   isOn,
   badge,
+  hideFrom = "lg:hidden",
 }: {
   tabs: PortalLink[];
   action: PortalLink;
   isOn: (href: string) => boolean;
   badge: (href: string) => number;
+  hideFrom?: "md:hidden" | "lg:hidden";
 }) {
   const { icon: ActionIcon } = action;
   return (
-    <nav aria-label="App" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-18px_rgba(17,43,32,0.5)] backdrop-blur lg:hidden">
+    <nav aria-label="App" className={cn("fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-18px_rgba(17,43,32,0.5)] backdrop-blur", hideFrom)}>
       <ul className="mx-auto grid max-w-[560px] grid-cols-5">
         <li><AppTab link={tabs[0]!} on={isOn(tabs[0]!.href)} count={badge(tabs[0]!.href)} /></li>
         <li><AppTab link={tabs[1]!} on={isOn(tabs[1]!.href)} count={badge(tabs[1]!.href)} /></li>

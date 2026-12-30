@@ -65,12 +65,12 @@ export default async function BecomeVendorPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative -mt-[68px] overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
         <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 right-1/3 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <div className="container-page relative grid items-center gap-10 pb-10 pt-[108px] md:pb-12 md:pt-[124px] lg:grid-cols-[1.15fr_1fr]">
+        <div className="container-page relative grid items-center gap-10 pb-10 pt-6 md:pb-12 md:pt-[124px] lg:grid-cols-[1.15fr_1fr]">
           <div className="text-center lg:text-left">
-            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac]">For professionals</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac] max-md:hidden">For professionals</p>
             <h1 className="mt-2 text-[32px] font-extrabold leading-[1.12] tracking-[-0.02em] md:text-[46px]">
               Get More Customers in Your Area
             </h1>

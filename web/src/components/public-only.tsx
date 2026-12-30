@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-/** Portals and the app start screen have their own menus, so the public header, footer and bottom bar are hidden there. */
-const portals = ["/vendor", "/admin", "/dashboard", "/messages", "/app"];
+/** Portals have their own menus, so the public header, footer and bottom bar are hidden there. */
+const portals = ["/vendor", "/admin", "/dashboard", "/messages"];
 
 export function PublicOnly({ children }: { children: React.ReactNode }) {
   const path = usePathname();

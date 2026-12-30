@@ -41,11 +41,11 @@ export default async function VendorProfile({ params }: PageProps<"/vendors/[id]
   return (
     <div className="container-page py-6 md:py-10">
       <ViewTracker vendor={v.id} />
-      <Link href="/vendors" className="inline-flex h-10 items-center gap-2 text-sm font-semibold text-muted hover:text-primary">
+      <Link href="/vendors" className="inline-flex h-10 items-center gap-2 text-sm font-semibold text-muted hover:text-primary max-md:hidden">
         <ArrowLeft className="size-4" /> Back to results
       </Link>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div className="mt-4 grid gap-8 max-md:mt-0 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-8">
           {/* Header */}
           <section className="flex flex-col gap-5 rounded-3xl bg-mint p-5 sm:flex-row sm:items-center md:p-8">

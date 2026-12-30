@@ -62,7 +62,7 @@ export function InstallApp() {
   }
 
   return (
-    <div role="dialog" aria-label="Install the KaamSet app" className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md rounded-2xl border border-line bg-white p-3 shadow-2xl shadow-ink/20 md:bottom-4 md:left-auto md:right-4 md:mx-0">
+    <div role="dialog" aria-label="Install the KaamSet app" className="fixed inset-x-3 bottom-[calc(80px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-2xl border border-line bg-white p-3 shadow-2xl shadow-ink/20 md:bottom-4 md:left-auto md:right-4 md:mx-0">
       <div className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed icon */}
         <img src="/icons/icon-192.png" alt="" className="size-11 shrink-0 rounded-xl" />

@@ -46,12 +46,12 @@ const steps = [
 export default function PostJobPage() {
   return (
     <>
-      <section className="relative -mt-[68px] overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br md:-mt-[84px] from-forest via-[#145c32] to-primary text-white">
         <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 -right-16 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <div className="container-page relative pb-10 pt-[108px] text-center md:pb-12 md:pt-[124px]">
-          <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac]">KaamSet</p>
-          <h1 className="mx-auto mt-2 max-w-3xl text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[42px]">
+        <div className="container-page relative pb-10 pt-6 text-center md:pb-12 md:pt-[124px]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac] max-md:hidden">KaamSet</p>
+          <h1 className="mx-auto mt-2 max-w-3xl text-[24px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[42px]">
             Post Your Need, Get a Professional
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/85 md:text-[17px]">
