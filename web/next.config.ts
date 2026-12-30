@@ -9,6 +9,8 @@ const photosHost = process.env.PHOTOS_HOST;
 const nextConfig: NextConfig = {
   // A small self-contained server for the Docker image. Vercel builds its own way.
   output: process.env.VERCEL ? undefined : "standalone",
+  // Vercel's rewrites do not carry WebSockets: live updates use long polling there.
+  env: { NEXT_PUBLIC_SOCKET_POLLING: process.env.VERCEL ? "1" : "" },
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${apiUrl}/api/v1/:path*` }];
   },

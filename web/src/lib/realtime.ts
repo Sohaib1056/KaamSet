@@ -17,7 +17,13 @@ let users = 0;
 function acquire() {
   users += 1;
   // Same origin as the page: Next forwards /api/v1 to the API, so the sign-in cookie goes with it.
-  socket ??= io({ path: "/api/v1/socket.io", addTrailingSlash: false, withCredentials: true });
+  socket ??= io({
+    path: "/api/v1/socket.io",
+    addTrailingSlash: false,
+    withCredentials: true,
+    // On Vercel a WebSocket can never connect, so do not try (it only fills the console with errors).
+    ...(process.env.NEXT_PUBLIC_SOCKET_POLLING && { transports: ["polling"] }),
+  });
   return socket;
 }
 
