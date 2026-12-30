@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CalendarDays, CalendarRange, ChevronRight, Clock, HandCoins, Inbox, MapPin } from "lucide-react";
-import { LoadState, PlanLock, portalCard } from "@/components/portal-ui";
+import { appList, LoadState, PlanLock, portalCard } from "@/components/portal-ui";
 import { StatusBadge } from "@/components/ui";
 import { dayLabel, statusLabel, timeLabel, whenLabel, type VendorBooking, type VendorBookings } from "@/lib/bookings";
 import { useRealtime } from "@/lib/realtime";
@@ -53,8 +53,8 @@ function List({ bookings, monthly }: VendorBookings) {
       )}
       <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {stats.map(({ icon: Icon, label, value }) => (
-          <div key={label} className={cn(portalCard, "flex items-center gap-3 p-4")}>
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-primary"><Icon className="size-5" /></span>
+          <div key={label} className={cn(portalCard, "flex items-center gap-3 p-4 max-lg:border max-lg:border-line max-lg:p-3")}>
+            <span className="grid size-11 max-lg:size-9 shrink-0 place-items-center rounded-xl bg-mint text-primary"><Icon className="size-5" /></span>
             <span className="min-w-0">
               <span className="block truncate text-[22px] font-extrabold leading-none text-ink">{value}</span>
               <span className="mt-1 block text-[13px] font-semibold text-ink/80">{label}</span>
@@ -63,8 +63,8 @@ function List({ bookings, monthly }: VendorBookings) {
         ))}
       </section>
 
-      <section className={portalCard}>
-        <div role="tablist" aria-label="Booking status" className="flex gap-1 overflow-x-auto border-b-2 border-line p-3">
+      <section className={cn(portalCard, appList.section)}>
+        <div role="tablist" aria-label="Booking status" className={cn("flex gap-1 overflow-x-auto border-b-2 border-line p-3 max-lg:gap-2", appList.tabs)}>
           {tabs.map((t) => {
             const n = bookings.filter(t.match).length;
             const on = t.key === tab.key;
@@ -78,6 +78,7 @@ function List({ bookings, monthly }: VendorBookings) {
                 className={cn(
                   "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[14px] font-bold transition",
                   on ? "bg-primary text-white" : "text-ink/80 hover:bg-mint hover:text-primary",
+                  appList.tab(on),
                 )}
               >
                 {t.label}
@@ -88,7 +89,7 @@ function List({ bookings, monthly }: VendorBookings) {
         </div>
 
         {list.length ? (
-          <ul className="divide-y-2 divide-line">
+          <ul className={cn("divide-y-2 divide-line", appList.rows)}>
             {list.map((j) => (
               <li key={j.id}>
                 <Link href={`/vendor/requests/${j.id}`} className="group flex items-center gap-3 px-4 py-3.5 transition hover:bg-mint/50">
@@ -118,7 +119,7 @@ function List({ bookings, monthly }: VendorBookings) {
             ))}
           </ul>
         ) : (
-          <div className="flex flex-col items-center gap-2 p-10 text-center">
+          <div className={cn("flex flex-col items-center gap-2 p-10 text-center", appList.empty)}>
             <span className="grid size-12 place-items-center rounded-2xl bg-mint text-primary"><Inbox className="size-6" /></span>
             <p className="text-[17px] font-extrabold text-ink">Nothing here</p>
             <p className="text-[14px] text-ink/80">New bookings from customers will show up here.</p>

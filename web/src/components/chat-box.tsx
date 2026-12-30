@@ -86,21 +86,28 @@ export function ChatBox({
           ))}
         </div>
       )}
-      <div className={cn(portalCard, "grid h-[calc(100dvh-200px)] min-h-[440px] grid-cols-1 overflow-hidden md:grid-cols-[300px_1fr] lg:h-[calc(100dvh-110px)]")}>
-        <ul className={cn("overflow-y-auto border-line md:border-r-2", chat && "hidden md:block")}>
-          <li className="sticky top-0 z-10 border-b-2 border-line bg-white px-4 py-3">
-            <p className="text-[17px] font-extrabold text-ink">Chats</p>
-            <p className="text-[12px] text-ink/70">{hint}</p>
+      {/* Phones: the chat list is a plain app list, and a conversation opens full screen over the tabs */}
+      <div
+        className={cn(
+          portalCard,
+          "grid h-[calc(100dvh-200px)] min-h-[440px] grid-cols-1 overflow-hidden md:grid-cols-[300px_1fr] lg:h-[calc(100dvh-110px)]",
+          "max-md:h-auto max-md:min-h-0 max-md:border-0 max-md:bg-transparent max-md:shadow-none",
+        )}
+      >
+        <ul className={cn("overflow-y-auto border-line max-md:overflow-hidden max-md:rounded-2xl max-md:border max-md:bg-white md:border-r-2", chat && "max-md:hidden")}>
+          <li className="sticky top-0 z-10 border-b-2 border-line bg-white px-4 py-3 max-md:static max-md:border-b max-md:bg-mint/60 max-md:py-2.5">
+            <p className="text-[17px] font-extrabold text-ink max-md:hidden">Chats</p>
+            <p className="text-[12px] text-ink/70 max-md:flex max-md:items-center max-md:gap-1.5 max-md:font-semibold max-md:text-primary">{hint}</p>
           </li>
-          {chats.length === 0 && <li className="px-4 py-6 text-center text-[14px] text-ink/75">No chats yet.</li>}
+          {chats.length === 0 && <li className="px-4 py-10 text-center text-[14px] text-ink/75">No chats yet.</li>}
           {chats.map((c) => (
             <li key={c.id}>
               <button
                 type="button"
                 onClick={() => setActive(c.id)}
-                className={cn("flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left hover:bg-mint", active === c.id && "md:bg-mint")}
+                className={cn("flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left hover:bg-mint max-md:py-3.5 max-md:active:bg-mint", active === c.id && "md:bg-mint")}
               >
-                <Avatar name={c.person.name} photo={c.person.photo} size={44} />
+                <Avatar name={c.person.name} photo={c.person.photo} size={48} />
                 <span className="min-w-0 flex-1">
                   <span className="flex justify-between gap-2">
                     <span className="truncate font-bold text-ink">{c.person.name}</span>
@@ -218,9 +225,9 @@ function Thread({
   }
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-col">
-      <div className="flex items-center gap-3 border-b-2 border-line p-3">
-        <button type="button" onClick={onBack} className="grid size-10 place-items-center rounded-xl hover:bg-mint md:hidden" aria-label="Back to chats">
+    <div className="flex min-h-0 min-w-0 flex-col max-md:fixed max-md:inset-0 max-md:z-50 max-md:bg-white max-md:pt-[env(safe-area-inset-top)]">
+      <div className="flex items-center gap-3 border-b-2 border-line p-3 max-md:gap-2 max-md:border-b max-md:px-2 max-md:py-2">
+        <button type="button" onClick={onBack} className="grid size-10 place-items-center rounded-full hover:bg-mint md:hidden" aria-label="Back to chats">
           <ArrowLeft className="size-5" />
         </button>
         <Avatar name={chat.person.name} photo={chat.person.photo} size={40} />
@@ -243,7 +250,7 @@ function Thread({
         ))}
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto bg-gray-50 p-4">
+      <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gray-50 p-4 max-md:bg-[#eef3f0] max-md:px-3">
         <p className="mx-auto flex max-w-sm items-center justify-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-center text-[12px] font-semibold text-ink/80 ring-1 ring-line">
           <HandCoins className="size-3.5 text-primary" /> No payment in chat. Cash is paid after the work.
         </p>
@@ -285,7 +292,7 @@ function Thread({
       </div>
 
       {problem && <p role="alert" className="border-t-2 border-red-200 bg-danger-soft px-4 py-2 text-[13px] font-semibold text-ink">{problem}</p>}
-      <form onSubmit={(e) => void send(e)} className="flex gap-2 border-t-2 border-line p-3">
+      <form onSubmit={(e) => void send(e)} className="flex gap-2 border-t-2 border-line p-3 max-md:border-t max-md:px-2 max-md:pb-[calc(8px+env(safe-area-inset-bottom))] max-md:pt-2">
         <label className="flex-1">
           <span className="sr-only">Message</span>
           <input
@@ -296,10 +303,10 @@ function Thread({
             }}
             maxLength={1000}
             placeholder="Type a message"
-            className="h-11 w-full rounded-xl border-2 border-line px-4 text-ink outline-none focus:border-primary"
+            className="h-11 w-full rounded-xl border-2 border-line px-4 text-ink outline-none focus:border-primary max-md:rounded-full max-md:border max-md:bg-gray-50 max-md:text-[16px]"
           />
         </label>
-        <button type="submit" disabled={sending || !text.trim()} className="grid size-11 place-items-center rounded-xl bg-primary text-white hover:bg-primary-hover disabled:opacity-60" aria-label="Send">
+        <button type="submit" disabled={sending || !text.trim()} className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white hover:bg-primary-hover disabled:opacity-60 max-md:rounded-full" aria-label="Send">
           {sending ? <Loader2 className="size-5 animate-spin" /> : <Send className="size-5" />}
         </button>
       </form>

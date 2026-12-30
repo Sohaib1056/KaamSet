@@ -4,6 +4,15 @@ import { cn } from "@/lib/utils";
 import type { ServiceStatus } from "@/lib/vendor-portal";
 
 /** Shared building blocks for vendor portal pages. */
+/** Phones: a list section loses its frame, its tabs become chips and each row becomes its own card, as in an app. */
+export const appList = {
+  section: "max-lg:border-0 max-lg:bg-transparent max-lg:shadow-none",
+  tabs: "max-lg:border-0 max-lg:p-0 max-lg:pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+  tab: (on: boolean) => (on ? "max-lg:rounded-full max-lg:px-4" : "max-lg:rounded-full max-lg:border max-lg:border-line max-lg:bg-white max-lg:px-4"),
+  rows: "max-lg:space-y-3 max-lg:divide-y-0 max-lg:[&>*]:overflow-hidden max-lg:[&>*]:rounded-2xl max-lg:[&>*]:border max-lg:[&>*]:border-line max-lg:[&>*]:bg-white max-lg:[&>*]:shadow-[0_8px_20px_-16px_rgba(17,43,32,0.5)]",
+  empty: "max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white",
+};
+
 export const portalCard = "rounded-2xl border-2 border-primary/20 bg-white shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)]";
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
