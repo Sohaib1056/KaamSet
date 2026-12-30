@@ -104,17 +104,18 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
           <p className="text-[14px] text-ink/80">{list.length ? "Try another filter, or add a new service." : "Add the first service you offer. Our team checks it, then customers can find you."}</p>
         </div>
       ) : (
-        <ul className="space-y-4">
+        <ul className="space-y-3 sm:space-y-4">
           {shown.map((s) => (
-            <li key={s.id} className={cn(portalCard, "overflow-hidden")}>
-              <div className="flex flex-col gap-4 p-4 sm:flex-row">
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-mint sm:w-44">
+            <li key={s.id} className={cn(portalCard, "overflow-hidden max-lg:border max-lg:border-line")}>
+              {/* Phones: a small photo beside the title, as in an app list */}
+              <div className="flex gap-3 p-3 sm:gap-4 sm:p-4">
+                <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-mint sm:aspect-[4/3] sm:size-auto sm:w-44">
                   {s.photos[0] && <Image src={s.photos[0].url} alt={s.title} fill sizes="176px" unoptimized className="object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-[18px] font-extrabold tracking-tight text-ink">{s.title}</h3>
+                      <h3 className="text-[16px] font-extrabold leading-snug tracking-tight text-ink sm:text-[18px]">{s.title}</h3>
                       <p className="text-[14px] text-ink/80">{s.category.name}</p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -126,8 +127,8 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
                       <StatusPill status={label(s)} />
                     </div>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-ink/85">{s.description}</p>
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-medium text-ink/80">
+                  <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-ink/85 max-sm:hidden">{s.description}</p>
+                  <div className="mt-2 flex flex-wrap max-sm:[&>span:first-child]:hidden gap-x-4 gap-y-1 text-[13px] font-medium text-ink/80">
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="size-3.5" /> {s.workPlaces.map((w) => workPlaces.find((p) => p.id === w)?.label).join(", ")}
                     </span>
@@ -145,7 +146,7 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
                   )}
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2 border-t-2 border-line bg-gray-50/60 px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2 border-t-2 border-line bg-gray-50/60 px-4 py-3 max-sm:flex-nowrap max-sm:gap-1.5 max-sm:border-t max-sm:px-3 max-sm:py-2.5 max-sm:[&>*]:flex-1 max-sm:[&>*]:justify-center max-sm:[&>*]:px-2 max-sm:[&>*]:text-[13px]">
                 <Link href={`/vendor/services/${s.id}`} className={cn(outlineBtn, "h-9")}>
                   <Pencil className="size-4" /> {s.status === "changes_needed" ? "Fix and Resend" : "Edit"}
                 </Link>
@@ -167,7 +168,7 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
                 >
                   <Trash2 className="size-4" /> Delete
                 </button>
-                <div className="flex-1" />
+                <div className="flex-1 max-sm:hidden" />
                 {s.status === "live" && !boosted.includes(s.id) && (
                   <button type="button" onClick={() => setBoosting(s)} className={cn(primaryBtn, "h-9")}>
                     <Rocket className="size-4" /> Boost
@@ -180,9 +181,9 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
       )}
 
       {deleting && (
-        <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <div className="fixed inset-0 z-50 grid place-items-center p-4 max-sm:place-items-end max-sm:p-0" role="dialog" aria-modal="true" aria-labelledby="delete-title">
           <button type="button" aria-label="Close" className="absolute inset-0 bg-ink/50" onClick={() => setDeleting(null)} />
-          <div className="relative w-full max-w-md rounded-2xl border-2 border-red-200 bg-white p-6 shadow-2xl">
+          <div className="relative w-full max-w-md rounded-2xl border-2 border-red-200 bg-white p-6 shadow-2xl max-sm:max-w-none max-sm:rounded-b-none max-sm:rounded-t-3xl max-sm:border-0 max-sm:pb-[calc(24px+env(safe-area-inset-bottom))]">
             <span className="grid size-12 place-items-center rounded-xl bg-red-50 text-red-600">
               <Trash2 className="size-6" />
             </span>
@@ -206,9 +207,9 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
       )}
 
       {boosting && (
-        <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="boost-title">
+        <div className="fixed inset-0 z-50 grid place-items-center p-4 max-sm:place-items-end max-sm:p-0" role="dialog" aria-modal="true" aria-labelledby="boost-title">
           <button type="button" aria-label="Close" className="absolute inset-0 bg-ink/50" onClick={() => setBoosting(null)} />
-          <div className="relative w-full max-w-md rounded-2xl border-2 border-primary/20 bg-white p-6 shadow-2xl">
+          <div className="relative w-full max-w-md rounded-2xl border-2 border-primary/20 bg-white p-6 shadow-2xl max-sm:max-w-none max-sm:rounded-b-none max-sm:rounded-t-3xl max-sm:border-0 max-sm:pb-[calc(24px+env(safe-area-inset-bottom))]">
             <button type="button" onClick={() => setBoosting(null)} aria-label="Close" className="absolute right-3 top-3 grid size-9 place-items-center rounded-lg text-ink/70 hover:bg-gray-100">
               <X className="size-5" />
             </button>

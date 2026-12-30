@@ -51,7 +51,8 @@ export function PlanCards({ plans, current, requested, onRequest }: Props) {
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* Phones: the plans side by side, to swipe */}
+      <div className="grid gap-4 max-lg:-mx-4 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-3 max-lg:overflow-x-auto max-lg:scroll-px-4 max-lg:px-4 max-lg:pb-1 max-lg:pt-3 max-lg:[scrollbar-width:none] md:max-lg:-mx-6 md:max-lg:px-6 lg:grid-cols-3 max-lg:[&::-webkit-scrollbar]:hidden">
         {plans.map((p) => {
           const isCurrent = p.name === current;
           const isUpgrade = rank[p.name] > rank[current];
@@ -59,7 +60,7 @@ export function PlanCards({ plans, current, requested, onRequest }: Props) {
             <section
               key={p.name}
               className={cn(
-                "relative flex flex-col rounded-2xl border-2 bg-white p-5 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)]",
+                "relative flex flex-col rounded-2xl border-2 bg-white p-5 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] max-lg:w-[84%] max-lg:max-w-[340px] max-lg:shrink-0 max-lg:snap-start",
                 p.highlight ? "border-primary" : "border-primary/20",
               )}
             >
@@ -109,7 +110,9 @@ export function PlanCards({ plans, current, requested, onRequest }: Props) {
           );
         })}
       </div>
-      <p className="text-center text-[13px] text-ink/80">No online payment. Prices may change.</p>
+      <p className="text-center text-[13px] text-ink/80">
+        <span className="lg:hidden">Swipe to see every plan. </span>No online payment. Prices may change.
+      </p>
     </>
   );
 }

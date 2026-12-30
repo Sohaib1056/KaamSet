@@ -1,10 +1,12 @@
 "use client";
 
+
 import Link from "next/link";
 import { Crown, Rocket } from "lucide-react";
 import { LoadState, outlineBtn, PageHeader, portalCard } from "@/components/portal-ui";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
+import { cn } from "@/lib/utils";
 import { planName, pkr, type PlanOverview, type VendorProfile } from "@/lib/vendor-api";
 import { vendorPlans } from "@/lib/vendor-portal";
 import { PlanCards } from "./plan-cards";
@@ -35,18 +37,21 @@ export function PlanView() {
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-5">
-      <PageHeader title="My Plan" subtitle="Upgrade to get verified and reach more customers. Our team activates plans for you." />
+      <div className="max-lg:hidden">
+        <PageHeader title="My Plan" subtitle="Upgrade to get verified and reach more customers. Our team activates plans for you." />
+      </div>
 
-      <section className={`${portalCard} flex flex-col gap-4 p-4 sm:flex-row sm:items-center md:p-5`}>
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary text-white">
+      {/* Phones: the current plan is the green top of the screen */}
+      <section className={cn(portalCard, "flex flex-col gap-4 p-4 sm:flex-row sm:items-center md:p-5", "max-lg:-mx-4 max-lg:-mt-4 max-lg:flex-row max-lg:items-center max-lg:rounded-none max-lg:rounded-b-[28px] max-lg:border-0 max-lg:bg-forest max-lg:pb-6 max-lg:pt-5 max-lg:text-white max-lg:shadow-none md:max-lg:-mx-6")}>
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary text-white max-lg:bg-white/15 max-lg:text-[#86efac]">
           <Crown className="size-6" />
         </span>
         <div className="flex-1">
-          <p className="text-[13px] font-bold uppercase tracking-wide text-ink/70">Current plan</p>
-          <p className="text-[22px] font-extrabold tracking-tight text-ink">
-            {current} <span className="text-[15px] font-semibold text-ink/80">· {plans.find((p) => p.name === current)!.price}</span>
+          <p className="text-[13px] font-bold uppercase tracking-wide text-ink/70 max-lg:text-[#86efac]">Current plan</p>
+          <p className="text-[22px] font-extrabold tracking-tight text-ink max-lg:text-white">
+            {current} <span className="text-[15px] font-semibold text-ink/80 max-lg:text-white/80">· {plans.find((p) => p.name === current)!.price}</span>
           </p>
-          <p className="text-[14px] text-ink/80">
+          <p className="text-[14px] text-ink/80 max-lg:text-[13px] max-lg:text-white/75">
             {o.planUntil ? `Active until ${date(o.planUntil, { day: "numeric", month: "long", year: "numeric" })}` : null}
             {o.planUntil && profile.data.memberSince ? " · " : null}
             {profile.data.memberSince ? `Member since ${date(profile.data.memberSince, { month: "long", year: "numeric" })}` : null}
