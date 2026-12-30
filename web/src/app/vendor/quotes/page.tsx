@@ -10,7 +10,9 @@ export const metadata: Metadata = { title: "Quote Requests" };
 export default function VendorQuotesPage() {
   return (
     <div className="mx-auto max-w-[1080px]">
-      <PageHeader title="Quote Requests" subtitle="Customers asking you for a rough price. A quick, clear reply often turns into a booking." />
+      <div className="max-lg:hidden">
+        <PageHeader title="Quote Requests" subtitle="Customers asking you for a rough price. A quick, clear reply often turns into a booking." />
+      </div>
       <QuoteDesk />
     </div>
   );

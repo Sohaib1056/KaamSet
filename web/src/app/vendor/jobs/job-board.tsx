@@ -41,7 +41,7 @@ function Jobs({ board, onSent }: { board: Board; onSent: (job: BoardJob) => void
       {board.locked && <PlanLock plan="Verified" text="You can see what customers near you need. Sending offers to customers is part of the Verified and Featured plans." />}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="tablist" aria-label="Customer needs" className="flex gap-1 rounded-xl bg-gray-100 p-1">
+        <div role="tablist" aria-label="Customer needs" className="flex gap-1 rounded-xl bg-gray-100 p-1 max-sm:rounded-full max-sm:bg-white max-sm:ring-1 max-sm:ring-line max-sm:[&>button]:flex-1 max-sm:[&>button]:justify-center max-sm:[&>button]:rounded-full">
           {(
             [
               ["near", "In your city", near.length],
@@ -108,13 +108,13 @@ function Jobs({ board, onSent }: { board: Board; onSent: (job: BoardJob) => void
               key={j.id}
               type="button"
               onClick={() => setOpen(j.id)}
-              className={cn(portalCard, "block w-full px-4 py-3 text-left transition hover:border-primary/40", mine?.status === "accepted" && "border-primary/50")}
+              className={cn(portalCard, "block w-full px-4 py-3 text-left transition hover:border-primary/40 max-lg:border max-lg:border-line max-lg:active:bg-mint/40", mine?.status === "accepted" && "border-primary/50")}
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <h3 className="text-[16px] font-extrabold leading-snug text-ink first-letter:uppercase">{j.title}</h3>
                 <span className={cn("rounded-full px-2 py-0.5 text-[12px] font-bold", j.myWork ? "bg-mint text-primary" : "bg-gray-100 text-ink/75")}>{j.category.name}{j.myWork && " · Your work"}</span>
                 {mine && <OfferBadge status={mine.status} />}
-                <span className="ml-auto text-[15px] font-extrabold text-ink">{j.budget ? `About ${formatPKR(j.budget)}` : <span className="text-[13px] font-semibold text-ink/60">No budget given</span>}</span>
+                <span className="ml-auto text-[15px] font-extrabold text-ink max-sm:hidden">{j.budget ? `About ${formatPKR(j.budget)}` : <span className="text-[13px] font-semibold text-ink/60">No budget given</span>}</span>
               </div>
               <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px] text-ink/80">
                 <span className="font-semibold text-ink">{j.customer}</span>
@@ -124,9 +124,15 @@ function Jobs({ board, onSent }: { board: Board; onSent: (job: BoardJob) => void
                 <span className="inline-flex items-center gap-1"><Users className="size-3.5" /> {j.offers} offer{j.offers === 1 ? "" : "s"}</span>
               </p>
               <p className="mt-1 flex items-center gap-2 text-[14px] text-ink/85">
-                <span className="min-w-0 flex-1 truncate">{mine ? <>Your offer: {mine.message}</> : j.details}</span>
-                <span className="shrink-0 text-[13px] font-bold text-primary">{mine ? "View" : "View & Send Offer"} →</span>
+                <span className="min-w-0 flex-1 truncate max-sm:line-clamp-2 max-sm:whitespace-normal">{mine ? <>Your offer: {mine.message}</> : j.details}</span>
+                <span className="shrink-0 text-[13px] font-bold text-primary max-sm:hidden">{mine ? "View" : "View & Send Offer"} →</span>
               </p>
+              {/* Phones: the price and the action at the bottom of the card */}
+              <span className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2.5 sm:hidden">
+                <span className="text-[15px] font-extrabold text-ink">{j.budget ? `About ${formatPKR(j.budget)}` : <span className="text-[13px] font-semibold text-ink/60">No budget given</span>}</span>
+                <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-primary px-4 text-[13px] font-bold text-white">{mine ? "View" : "Send Offer"}</span>
+              </span>
+
             </button>
           );
         })}

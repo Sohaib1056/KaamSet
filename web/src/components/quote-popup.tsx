@@ -30,13 +30,15 @@ export function Popup({ title, onClose, children }: { title: string; onClose: ()
         onClick={(e) => e.stopPropagation()}
         className="flex max-h-[92vh] w-full max-w-[640px] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
       >
-        <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
+        {/* Phones: a bottom sheet with a handle */}
+        <span className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" aria-hidden />
+        <div className="flex items-center gap-3 border-b border-line px-5 py-3.5 max-sm:pt-2">
           <h2 className="min-w-0 flex-1 truncate text-[17px] font-extrabold text-ink">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 place-items-center rounded-lg text-ink/70 hover:bg-gray-100">
             <X className="size-5" />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-5 py-4 max-sm:pb-[calc(16px+env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>
   );

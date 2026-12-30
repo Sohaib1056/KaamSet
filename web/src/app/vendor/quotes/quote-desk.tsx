@@ -38,7 +38,7 @@ export function QuoteDesk() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-2" role="tablist">
+      <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap" role="tablist">
         {tabs.map(({ state: t, label }) => {
           const n = list.filter((q) => q.state === t).length;
           return (
@@ -47,7 +47,7 @@ export function QuoteDesk() {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border-2 px-3.5 text-[14px] font-bold transition", tab === t ? "border-primary bg-primary text-white" : "border-line bg-white text-ink hover:border-primary/40")}
+              className={cn("inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 px-3.5 text-[14px] font-bold transition", tab === t ? "border-primary bg-primary text-white" : "border-line bg-white text-ink hover:border-primary/40")}
             >
               {label} <span className={cn("rounded-full px-1.5 text-[12px]", tab === t ? "bg-white/20" : t === "new" && n ? "bg-amber-100 text-amber-800" : "bg-gray-100")}>{n}</span>
             </button>
@@ -61,7 +61,7 @@ export function QuoteDesk() {
         </p>
       )}
 
-      {rows.length === 0 && <div className={cn(portalCard, "p-8 text-center text-[14px] text-ink/80")}>No {tab} quote requests.</div>}
+      {rows.length === 0 && <div className={cn(portalCard, "p-8 text-center max-lg:border max-lg:border-line text-[14px] text-ink/80")}>No {tab} quote requests.</div>}
       <div className="space-y-2.5">
       {rows.map((q) => (
         <QuoteCard key={q.id} q={q} answer={answer} />
@@ -78,11 +78,11 @@ function QuoteCard({ q, answer }: { q: VendorQuote; answer: Answer }) {
   return (
     <>
       {open && <RequestDetails q={q} answer={answer} onClose={() => setOpen(false)} />}
-      <button type="button" onClick={() => setOpen(true)} className={cn(portalCard, "block w-full px-4 py-3 text-left transition hover:border-primary/40")}>
+      <button type="button" onClick={() => setOpen(true)} className={cn(portalCard, "block w-full px-4 py-3 text-left transition hover:border-primary/40 max-lg:border max-lg:border-line max-lg:active:bg-mint/40")}>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h2 className="text-[16px] font-extrabold leading-snug text-ink">{q.service?.title ?? "General work"}</h2>
           <span className={cn("rounded-full px-2 py-0.5 text-[12px] font-bold", stateTone[q.state])}>{stateText[q.state]}</span>
-          <span className="ml-auto text-[15px] font-extrabold text-ink">
+          <span className="ml-auto text-[15px] font-extrabold text-ink max-sm:hidden">
             {q.reply ? `${formatPKR(q.reply.from)} – ${formatPKR(q.reply.to)}` : <span className="text-[13px] font-semibold text-ink/60">{q.ref}</span>}
           </span>
         </div>
@@ -94,9 +94,15 @@ function QuoteCard({ q, answer }: { q: VendorQuote; answer: Answer }) {
           {q.photos.length > 0 && <span className="inline-flex items-center gap-1"><ImageIcon className="size-3.5" /> {q.photos.length}</span>}
         </p>
         <p className="mt-1 flex items-center gap-2 text-[14px] text-ink/85">
-          <span className="min-w-0 flex-1 truncate">{q.reply ? <>Your quotation: {q.reply.message}</> : q.declineReason ? <>You declined: {q.declineReason}</> : q.details}</span>
-          <span className="shrink-0 text-[13px] font-bold text-primary">{q.state === "new" ? "View & Reply" : "View"} →</span>
+          <span className="min-w-0 flex-1 truncate max-sm:line-clamp-2 max-sm:whitespace-normal">{q.reply ? <>Your quotation: {q.reply.message}</> : q.declineReason ? <>You declined: {q.declineReason}</> : q.details}</span>
+          <span className="shrink-0 text-[13px] font-bold text-primary max-sm:hidden">{q.state === "new" ? "View & Reply" : "View"} →</span>
         </p>
+        {/* Phones: the price and the action at the bottom of the card */}
+        <span className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2.5 sm:hidden">
+          <span className="text-[15px] font-extrabold text-ink">{q.reply ? `${formatPKR(q.reply.from)} – ${formatPKR(q.reply.to)}` : <span className="text-[13px] font-semibold text-ink/60">{q.ref}</span>}</span>
+          <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-primary px-4 text-[13px] font-bold text-white">{q.state === "new" ? "Reply" : "View"}</span>
+        </span>
+
       </button>
     </>
   );
