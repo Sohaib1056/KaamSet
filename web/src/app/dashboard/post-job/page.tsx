@@ -14,14 +14,14 @@ export default async function PortalPostJobPage() {
   const areas = cities.filter((c) => c.live).flatMap((c) => c.areas);
   return (
     <div className="mx-auto max-w-[1180px]">
-      <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> Back to home
       </Link>
-      <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_320px]">
+      <div className="mt-4 grid gap-4 max-lg:mt-0 xl:grid-cols-[1fr_320px]">
         <div>
-          <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink">Post Your Need</h2>
-          <p className="mt-0.5 text-[14px] text-ink/80">Describe the work. Professionals near you will send offers.</p>
-          <div className="mt-6">
+          <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink max-lg:sr-only">Post Your Need</h2>
+          <p className="mt-0.5 text-[14px] text-ink/80 max-lg:text-[13px] max-lg:text-ink/65">Describe the work. Professionals near you will send offers.</p>
+          <div className="mt-6 max-lg:mt-3">
             <PostJobForm categories={categories} areas={areas} />
           </div>
         </div>

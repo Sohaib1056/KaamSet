@@ -55,7 +55,7 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
 
   if (!availability.takingWork || availability.fullyBooked) {
     return (
-      <div className="rounded-3xl border border-line p-6 text-center shadow-xl shadow-ink/5">
+      <div className="rounded-3xl border border-line bg-white p-6 text-center shadow-xl shadow-ink/5 max-lg:rounded-2xl max-lg:shadow-none">
         <CalendarX className="mx-auto size-14 text-amber-600" />
         <h2 className="mt-3 text-2xl font-bold">{availability.takingWork ? `${first} is fully booked this month` : `${first} is not taking new work right now`}</h2>
         <p className="mt-2 text-muted">You can ask for a quotation, send a message, or choose another professional.</p>
@@ -91,7 +91,7 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
 
   if (sent) {
     return (
-      <div className="rounded-3xl border border-line p-6 text-center shadow-xl shadow-ink/5">
+      <div className="rounded-3xl border border-line bg-white p-6 text-center shadow-xl shadow-ink/5 max-lg:rounded-2xl max-lg:shadow-none">
         <CircleCheck className="mx-auto size-14 text-brand" />
         <h2 className="mt-3 text-2xl font-bold">Request Sent</h2>
         <p className="mt-2 text-muted">
@@ -108,7 +108,7 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
   }
 
   return (
-    <form onSubmit={submit} noValidate className="min-w-0 space-y-5 rounded-3xl border border-line p-5 shadow-xl shadow-ink/5 md:p-6">
+    <form onSubmit={submit} noValidate className="min-w-0 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-xl shadow-ink/5 max-lg:rounded-2xl max-lg:p-4 max-lg:shadow-none md:p-6">
       <div>
         <h2 className="text-xl font-bold">Book a Visit</h2>
         <p className="text-sm text-muted">Free to request. Each visit is {availability.visitHours === 1 ? "1 hour" : `${availability.visitHours} hours`}. Agree the price with the professional, then pay in cash after the work.</p>
@@ -156,7 +156,7 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
 
       <div>
         <span className="mb-1.5 block text-sm font-semibold">Time</span>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2">
           {(day?.slots ?? []).map((s) => (
             <button
               key={s.time}

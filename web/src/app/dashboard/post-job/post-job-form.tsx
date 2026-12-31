@@ -83,7 +83,7 @@ export function PostJobForm({ categories, areas }: { categories: { slug: string;
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl bg-white p-5 shadow-xl shadow-ink/5 md:p-8">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl bg-white p-5 shadow-xl shadow-ink/5 max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:p-4 max-lg:shadow-none md:p-8">
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Service" error={errors.category}>
           <Dropdown

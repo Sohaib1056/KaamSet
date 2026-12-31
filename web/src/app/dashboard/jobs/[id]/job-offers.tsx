@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, CalendarCheck, CalendarDays, Check, CircleCheck, Clock, HandCoins, MapPin, MessageCircle, Star, Users, X } from "lucide-react";
+import { DetailHero } from "@/components/app-home";
 import { LoadState, outlineBtn, portalCard, primaryBtn } from "@/components/portal-ui";
 import { Verified } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
@@ -63,14 +64,23 @@ function Offers({ job, onChange }: { job: JobPost; onChange: (job: JobPost) => v
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-4">
-      <Link href="/dashboard/jobs" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <DetailHero
+        eyebrow={`${job.category.name} · ${job.ref}`}
+        title={job.title}
+        badge={<span className="rounded-full bg-white px-2.5 py-1 text-[12px] font-bold text-forest">{postStatusLabel[status]}</span>}
+        facts={[
+          <><MapPin className="size-3.5 text-[#86efac]" /> {job.area}</>,
+          <><CalendarDays className="size-3.5 text-[#86efac]" /> {job.whenNeeded}</>,
+        ]}
+      />
+      <Link href="/dashboard/jobs" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> All my needs
       </Link>
 
       {/* Job */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section className={cn(portalCard, "overflow-hidden")}>
-          <div className="border-b border-line bg-gradient-to-r from-mint/70 to-white px-5 py-4 md:px-6">
+          <div className="border-b border-line bg-gradient-to-r from-mint/70 to-white px-5 py-4 max-lg:hidden md:px-6">
             <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
               <span className="rounded-full bg-white px-2.5 py-1 text-primary ring-1 ring-primary/20">{job.category.name}</span>
               <span className={cn("rounded-full px-2.5 py-1", status === "open" ? "bg-primary text-white" : status === "hired" ? "bg-sky-100 text-sky-800" : "bg-gray-200 text-ink/80")}>
@@ -80,7 +90,7 @@ function Offers({ job, onChange }: { job: JobPost; onChange: (job: JobPost) => v
             </div>
             <h2 className="mt-3 text-[24px] font-extrabold leading-tight tracking-tight text-ink first-letter:uppercase md:text-[28px]">{job.title}</h2>
           </div>
-          <div className="px-5 py-4 md:px-6 md:py-5">
+          <div className="px-5 py-4 max-lg:px-4 md:px-6 md:py-5">
             <p className="text-[12px] font-bold uppercase tracking-wide text-ink/60">What you need</p>
             <p className="mt-1.5 whitespace-pre-line text-[15px] leading-7 text-ink first-letter:uppercase">{job.details}</p>
           </div>

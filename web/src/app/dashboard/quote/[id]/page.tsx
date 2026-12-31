@@ -26,14 +26,14 @@ export default async function QuotePage({ params }: PageProps<"/dashboard/quote/
 
   return (
     <div className="mx-auto max-w-[1080px]">
-      <Link href={`/vendors/${v.id}`} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <Link href={`/vendors/${v.id}`} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> Back to profile
       </Link>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[320px_1fr]">
-        <aside className="h-fit space-y-3 rounded-2xl border-2 border-primary/20 bg-white p-4 max-lg:border max-lg:border-line shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
+      <div className="mt-4 grid gap-4 max-lg:mt-0 max-lg:gap-3 xl:grid-cols-[320px_1fr]">
+        <aside className="h-fit space-y-3 rounded-2xl border-2 border-primary/20 bg-white p-4 max-lg:p-3 max-lg:border max-lg:border-line shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
           <div className="flex items-center gap-3">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-mint">
+            <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-mint max-lg:size-14">
               <Photo src={unsplash(v.photo, 160)} alt={v.name} fill sizes="64px" className="object-cover" />
             </span>
             <div className="min-w-0">
@@ -48,7 +48,7 @@ export default async function QuotePage({ params }: PageProps<"/dashboard/quote/
           <p className="flex items-center gap-2 rounded-xl bg-mint/70 px-3 py-2 text-[13px] text-ink">
             <Clock className="size-4 text-primary" /> Usually replies in <span className="font-bold">{v.replyTime}</span>
           </p>
-          <div className="rounded-xl border-2 border-line p-3 text-[13px] text-ink/85">
+          <div className="rounded-xl border-2 border-line p-3 text-[13px] text-ink/85 max-lg:hidden">
             <p className="font-bold text-ink">How a quotation works</p>
             <ol className="mt-1 list-decimal space-y-0.5 pl-4">
               <li>You describe the work and add photos.</li>
