@@ -13,17 +13,18 @@ export const appList = {
   empty: "max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white",
 };
 
-export const portalCard = "rounded-2xl border-2 border-primary/20 bg-white shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)]";
+/** Phones get a thin grey border, as cards in an app. */
+export const portalCard = "rounded-2xl border-2 border-primary/20 bg-white shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] max-lg:border max-lg:border-line";
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-5 flex flex-col gap-3 max-lg:mb-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {/* On phones the app bar above already shows the title. */}
         <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink max-lg:sr-only">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-[14px] text-ink/80">{subtitle}</p>}
+        {subtitle && <p className="mt-0.5 text-[14px] text-ink/80 max-lg:text-[13px] max-lg:text-ink/65">{subtitle}</p>}
       </div>
-      {children && <div className="flex flex-wrap gap-2">{children}</div>}
+      {children && <div className="flex flex-wrap gap-2 max-sm:[&>*]:flex-1 max-sm:[&>*]:justify-center">{children}</div>}
     </div>
   );
 }

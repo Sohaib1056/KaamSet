@@ -344,7 +344,7 @@ function Editor({ service, profile, categories }: { service?: MyService; profile
         </aside>
       </div>
 
-      <div className="sticky bottom-20 z-20 mt-4 flex items-center justify-end gap-2 rounded-xl border-2 border-primary/15 bg-white/95 p-3 shadow-[0_10px_30px_-12px_rgba(17,43,32,0.35)] backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-20 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 mt-4 flex items-center justify-end gap-2 rounded-xl border-2 border-primary/15 bg-white/95 p-3 shadow-[0_10px_30px_-12px_rgba(17,43,32,0.35)] backdrop-blur lg:bottom-4">
         {errors.form && (
           <p id="form" role="alert" className="mr-auto text-sm font-semibold text-danger">
             {errors.form}

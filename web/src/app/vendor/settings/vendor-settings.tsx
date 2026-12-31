@@ -248,7 +248,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
         </button>
       </section>
 
-      <div className="sticky bottom-20 z-20 flex items-center justify-end gap-3 rounded-2xl border-2 border-primary/20 bg-white/95 p-3 backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-20 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 flex items-center justify-end gap-3 rounded-2xl border-2 border-primary/20 bg-white/95 p-3 backdrop-blur lg:bottom-4">
         {problem && (
           <span
             role="alert"

@@ -17,7 +17,7 @@ import { experienceChoices, experienceLabel, fromClock, possibleVisitTimes, toCl
 import type { VendorCategory } from "@/lib/vendor-api";
 import { businessPlaces, hours, registeredChoices, teamSizes, weekDays } from "@/lib/vendor-portal";
 
-const card = "rounded-2xl border-2 border-primary/20 bg-white p-4 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] md:p-5";
+const card = "rounded-2xl border-2 border-primary/20 bg-white p-4 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] max-lg:border max-lg:border-line md:p-5";
 const field = cn(inputClass, "h-11 rounded-lg border-2 text-[15px]");
 const ABOUT_MAX = 400;
 

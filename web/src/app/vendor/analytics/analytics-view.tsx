@@ -20,7 +20,7 @@ export function AnalyticsView() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2" role="tablist">
+      <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] sm:flex-wrap [&::-webkit-scrollbar]:hidden [&>button]:shrink-0" role="tablist">
         {periods.map((p) => (
           <button
             key={p.days}

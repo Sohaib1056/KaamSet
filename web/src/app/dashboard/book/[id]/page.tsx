@@ -31,7 +31,7 @@ export default async function BookVendorPage({ params }: PageProps<"/dashboard/b
       </Link>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
-        <aside className="h-fit rounded-2xl border-2 border-primary/20 bg-white p-4 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
+        <aside className="h-fit rounded-2xl border-2 border-primary/20 bg-white p-4 max-lg:border max-lg:border-line shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
           <div className="flex items-center gap-4">
             <span className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-mint">
               <Photo src={unsplash(v.photo, 200)} alt={v.name} fill sizes="80px" className="object-cover" />

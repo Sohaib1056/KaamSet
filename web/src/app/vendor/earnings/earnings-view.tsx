@@ -66,7 +66,7 @@ function Earnings({ cashRecords }: { cashRecords: CashRecord[] }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex gap-2" role="tablist">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] max-sm:w-full [&::-webkit-scrollbar]:hidden [&>button]:shrink-0" role="tablist">
           {periods.map((p) => (
             <button
               key={p.id}
@@ -82,7 +82,7 @@ function Earnings({ cashRecords }: { cashRecords: CashRecord[] }) {
             </button>
           ))}
         </div>
-        <button type="button" onClick={download} className={cn(outlineBtn, "ml-auto")}>
+        <button type="button" onClick={download} className={cn(outlineBtn, "ml-auto max-sm:w-full")}>
           <Download className="size-4" /> Download CSV
         </button>
       </div>
@@ -132,7 +132,33 @@ function Earnings({ cashRecords }: { cashRecords: CashRecord[] }) {
             />
           </div>
         </div>
-        <div className="overflow-x-auto">
+        {/* Phones: one card per record instead of a wide table */}
+        <ul className="divide-y divide-line sm:hidden">
+          {rows.map((r) => (
+            <li key={r.job}>
+              <Link href={`/vendor/requests/${r.job}`} className="flex items-center gap-3 px-4 py-3 active:bg-mint/50">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-bold text-ink">{r.customer}</span>
+                  <span className="block truncate text-[13px] text-ink/70">
+                    {r.service} · {dateLabel(r.at)}
+                    {r.disputed && <span className="ml-1.5 rounded-full bg-warning-soft px-1.5 py-0.5 text-[11px] font-bold text-amber-800">Checking</span>}
+                  </span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-[15px] font-extrabold text-ink">{formatPKR(r.amount)}</span>
+                  {r.material ? <span className="block text-[12px] text-ink/60">Material {formatPKR(r.material)}</span> : null}
+                </span>
+              </Link>
+            </li>
+          ))}
+          {rows.length > 0 && (
+            <li className="flex items-center justify-between bg-mint/50 px-4 py-3">
+              <span className="font-extrabold text-ink">Total</span>
+              <span className="text-[16px] font-extrabold text-primary">{formatPKR(rows.reduce((t, r) => t + r.amount, 0))}</span>
+            </li>
+          )}
+        </ul>
+        <div className="overflow-x-auto max-sm:[&>table]:hidden">
           <table className="w-full min-w-[640px] text-left text-[14px]">
             <thead>
               <tr className="text-[12px] uppercase tracking-wide text-ink/70">

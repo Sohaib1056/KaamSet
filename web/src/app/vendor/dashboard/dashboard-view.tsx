@@ -13,7 +13,7 @@ import { planPerks, vendorPlans, type PlanName, type ServiceStatus } from "@/lib
 import type { VendorDashboard } from "@/lib/vendor-stats";
 import { Greeting } from "./greeting";
 
-const card = "rounded-2xl border-2 border-primary/20 bg-white shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)]";
+const card = "rounded-2xl border-2 border-primary/20 bg-white shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] max-lg:border max-lg:border-line";
 const statIcons = [Eye, Inbox, Wrench, Star];
 const statusTone: Record<ServiceStatus, string> = {
   Live: "bg-mint text-primary",

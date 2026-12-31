@@ -31,7 +31,7 @@ export default async function QuotePage({ params }: PageProps<"/dashboard/quote/
       </Link>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[320px_1fr]">
-        <aside className="h-fit space-y-3 rounded-2xl border-2 border-primary/20 bg-white p-4 shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
+        <aside className="h-fit space-y-3 rounded-2xl border-2 border-primary/20 bg-white p-4 max-lg:border max-lg:border-line shadow-[0_10px_26px_-16px_rgba(17,43,32,0.45)] xl:sticky xl:top-20">
           <div className="flex items-center gap-3">
             <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-mint">
               <Photo src={unsplash(v.photo, 160)} alt={v.name} fill sizes="64px" className="object-cover" />

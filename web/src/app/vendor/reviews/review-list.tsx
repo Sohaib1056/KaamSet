@@ -87,7 +87,7 @@ function Reviews({ reviews, onSaved }: { reviews: VendorReview[]; onSaved: (r: V
       </aside>
 
       <section className="space-y-3">
-        <div className="flex flex-wrap gap-2" role="tablist">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] sm:flex-wrap [&::-webkit-scrollbar]:hidden [&>button]:shrink-0" role="tablist">
           {tabs.map((t) => (
             <button
               key={t.id}
