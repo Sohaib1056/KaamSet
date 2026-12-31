@@ -110,7 +110,7 @@ function List({ list, setList, plan, setPlan }: { list: MyService[]; setList: (l
               {/* Phones: a small photo beside the title, as in an app list */}
               <div className="flex gap-3 p-3 sm:gap-4 sm:p-4">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-mint sm:aspect-[4/3] sm:size-auto sm:w-44">
-                  {s.photos[0] && <Image src={s.photos[0].url} alt={s.title} fill sizes="176px" unoptimized className="object-cover" />}
+                  {s.photos[0] && <Image src={s.photos[0].url} alt="" fill sizes="176px" unoptimized className="object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">

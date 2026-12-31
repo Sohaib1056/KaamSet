@@ -137,12 +137,12 @@ function Editor({ service, profile, categories }: { service?: MyService; profile
 
   return (
     <form onSubmit={submit} noValidate className="mx-auto max-w-[1180px]">
-      <Link href="/vendor/services" className="mb-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary">
+      <Link href="/vendor/services" className="mb-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink/80 hover:text-primary max-lg:hidden">
         <ArrowLeft className="size-4" /> My services
       </Link>
-      <div className="mb-5">
-        <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink">{service ? "Edit service" : "Add a service"}</h2>
-        <p className="mt-0.5 text-[14px] text-ink/80">Clear details and real photos help customers choose you. The price is agreed with each customer.</p>
+      <div className="mb-5 max-lg:mb-4">
+        <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink max-lg:sr-only">{service ? "Edit service" : "Add a service"}</h2>
+        <p className="mt-0.5 text-[14px] text-ink/80 max-lg:text-[13px] max-lg:text-ink/65">Clear details and real photos help customers choose you. The price is agreed with each customer.</p>
       </div>
 
       {service?.reviewNote && service.status === "changes_needed" && (

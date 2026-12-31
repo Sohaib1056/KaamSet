@@ -39,6 +39,17 @@ export const initials = (name: string) =>
 /** Is `href` the page at `path`, or a page inside it? The portal home only matches itself. */
 const onPage = (path: string, href: string, home: string) => path === href || (href !== home && path.startsWith(href + "/"));
 
+/** Titles for pages inside a section that the menu does not list, for the phone app bar. */
+const subTitles: [RegExp, string, ((path: string) => string)?][] = [
+  // Back goes to the professional's profile they came from.
+  [/\/book\/[^/]+$/, "Book a Visit", (p) => p.replace(/^.*\/book\//, "/vendors/")],
+  [/\/quote\/[^/]+$/, "Ask for a Quote", (p) => p.replace(/^.*\/quote\//, "/vendors/")],
+  [/\/(bookings|requests)\/[^/]+$/, "Booking Details"],
+  [/^\/dashboard\/jobs\/[^/]+$/, "Your Need"],
+  [/\/services\/new$/, "Add Service"],
+  [/\/services\/[^/]+$/, "Edit Service"],
+];
+
 /** Portal frame shared by the customer, vendor and admin portals: green sidebar on laptops; on phones an app frame or a bottom bar. */
 export function PortalShell({ config, children }: { config: PortalConfig; children: React.ReactNode }) {
   const { label, home, profileHref, groups, mobileBar, tone, fallbackName, app } = config;
@@ -52,8 +63,9 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
   // The longest link that matches names the page, and the next one up is where "back" goes.
   const all = [...groups.flat(), ...(app ? [...app.tabs, app.action] : [])].sort((x, y) => y.href.length - x.href.length);
   const current = all.find((i) => isOn(i.href));
-  const title = current?.label ?? label;
-  const parent = current && current.href !== path ? current.href : all.find((i) => i.href !== path && onPage(path, i.href, home) && i.href !== home)?.href ?? home;
+  const sub = subTitles.find(([re]) => re.test(path));
+  const title = sub?.[1] ?? current?.label ?? label;
+  const parent = sub?.[2]?.(path) ?? (current && current.href !== path ? current.href : all.find((i) => i.href !== path && onPage(path, i.href, home) && i.href !== home)?.href ?? home);
   const name = session?.name ?? fallbackName;
   const atHome = path === home;
 

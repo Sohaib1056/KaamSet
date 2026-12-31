@@ -132,10 +132,10 @@ function Grid({ items, setItems, services, locked }: { items: PortfolioEntry[]; 
         </p>
       )}
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_1fr_2fr]">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_2fr]">
         <Stat icon={Images} label="Photos" value={photos} />
         <Stat icon={Film} label="Videos" value={videos} />
-        <div className={cn(portalCard, "flex items-center gap-3 p-4", items.length >= GOAL && "border-primary/40")}>
+        <div className={cn(portalCard, "flex items-center gap-3 p-4 max-sm:col-span-2 max-sm:p-3", items.length >= GOAL && "border-primary/40")}>
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-warning-soft text-amber-700">
             <Lightbulb className="size-5" />
           </span>
@@ -162,10 +162,10 @@ function Grid({ items, setItems, services, locked }: { items: PortfolioEntry[]; 
 
       {items.length > 0 && shown.length === 0 && <p className="mb-4 text-[14px] text-ink/80">No work for this service yet. Choose a service under a photo to show it here.</p>}
 
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         {shown.map((i) => (
           <li key={i.id} className={cn(portalCard, "overflow-hidden")}>
-            <div className="relative aspect-[4/3] bg-mint">
+            <div className="relative aspect-[4/3] bg-mint max-sm:aspect-[16/10]">
               {i.kind === "video" ? (
                 <video src={i.url} controls preload="metadata" className="size-full object-cover" />
               ) : (
@@ -250,8 +250,8 @@ function Grid({ items, setItems, services, locked }: { items: PortfolioEntry[]; 
 
 function Stat({ icon: Icon, label, value }: { icon: typeof Images; label: string; value: number }) {
   return (
-    <div className={cn(portalCard, "flex items-center gap-3 p-4")}>
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-primary">
+    <div className={cn(portalCard, "flex items-center gap-3 p-4 max-sm:p-3")}>
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-primary max-sm:size-9">
         <Icon className="size-5" />
       </span>
       <div>
