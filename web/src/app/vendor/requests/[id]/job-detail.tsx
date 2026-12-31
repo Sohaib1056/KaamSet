@@ -29,6 +29,7 @@ import { ProblemReport } from "@/components/problem-report";
 import { StatusBadge } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { declineReasons, statusLabel, vendorProblemReasons, whenLabel, type BookingStatus, type VendorBooking } from "@/lib/bookings";
+import { refreshNotices } from "@/lib/notifications";
 import { useRealtime } from "@/lib/realtime";
 import { useApi } from "@/lib/use-api";
 import { cn, directionsUrl, formatPKR } from "@/lib/utils";
@@ -72,6 +73,7 @@ function Detail({ job, onChange, onReload }: { job: VendorBooking; onChange: (jo
     setFailed("");
     try {
       onChange(await api<VendorBooking>(`/vendor/bookings/${job.id}/${action}`, { method: "POST", body }));
+      refreshNotices(); // the waiting-requests count on the Bookings tab
       setNotice(message);
       setPanel("none");
     } catch (e) {

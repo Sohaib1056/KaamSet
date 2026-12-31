@@ -10,8 +10,8 @@ export type NoticeKind = "booking" | "message" | "offer" | "review" | "plan" | "
 
 export type Notice = { id: string; kind: NoticeKind; title: string; text: string; link: string | null; read: boolean; createdAt: string };
 
-/** GET /notifications: the bell, plus how many chat messages are unread. */
-export type Notices = { unread: number; unreadMessages: number; items: Notice[] };
+/** GET /notifications: the bell, how many chat messages are unread and, for a professional, how many booking requests wait. */
+export type Notices = { unread: number; unreadMessages: number; newRequests?: number; items: Notice[] };
 
 const REFRESH = "kaamset-notices";
 

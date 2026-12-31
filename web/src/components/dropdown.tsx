@@ -153,7 +153,11 @@ export function Dropdown({
                 aria-selected={selected}
                 onMouseEnter={() => setHi(i)}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => pick(o.value)}
+                // preventDefault: inside a <label>, the click would otherwise reach the button and open the list again.
+                onClick={(e) => {
+                  e.preventDefault();
+                  pick(o.value);
+                }}
                 className={cn(
                   "flex cursor-pointer items-center justify-between gap-6 rounded-xl px-3 py-2.5 text-[15px] transition-colors",
                   selected ? "font-semibold text-primary" : "text-ink",

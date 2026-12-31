@@ -55,7 +55,7 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
   const { label, home, profileHref, groups, mobileBar, tone, fallbackName, app } = config;
   const { notices, read } = useNotices();
   const unreadChats = notices?.unreadMessages ?? 0;
-  const badge = (href: string) => (href.endsWith("/messages") ? unreadChats : 0);
+  const badge = (href: string) => (href.endsWith("/messages") ? unreadChats : href === "/vendor/requests" ? (notices?.newRequests ?? 0) : 0);
   const path = usePathname();
   const { session } = useSession();
   const [open, setOpen] = useState(false);

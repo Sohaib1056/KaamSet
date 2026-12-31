@@ -38,16 +38,19 @@ export class NotificationsService {
   }
 
   async list(user: AuthUser) {
-    const [items, unread, unreadMessages] = await Promise.all([
+    const [items, unread, unreadMessages, newRequests] = await Promise.all([
       this.db.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: BELL_SIZE }),
       this.db.notification.count({ where: { userId: user.id, readAt: null } }),
       this.db.message.count({
         where: { readAt: null, senderId: { not: user.id }, conversation: { OR: [{ customerId: user.id }, { vendorId: user.id }] } },
       }),
+      // A professional's booking requests still waiting for a yes or no, for the count on their Bookings tab.
+      user.role === 'vendor' ? this.db.booking.count({ where: { vendorId: user.id, status: 'requested' } }) : 0,
     ]);
     return {
       unread,
       unreadMessages,
+      newRequests,
       items: items.map((n) => ({ id: n.id, kind: n.kind, title: n.title, text: n.text, link: n.link, read: n.readAt !== null, createdAt: n.createdAt })),
     };
   }
