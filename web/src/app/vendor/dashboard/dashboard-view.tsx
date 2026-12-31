@@ -164,13 +164,13 @@ function Home({ d }: { d: VendorDashboard }) {
       <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
         {/* Services */}
         <section className={card}>
-          <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">
-            <div>
+          <div className="flex items-center justify-between gap-3 border-b-2 border-line px-4 py-3">
+            <div className="min-w-0">
               <h2 className="text-[19px] font-extrabold tracking-tight text-ink">Your Services</h2>
               <p className="text-[13px] text-ink/80">Our team checks each new service before it goes live.</p>
             </div>
-            <Link href="/vendor/services" className="inline-flex items-center gap-0.5 text-[14px] font-semibold text-primary hover:underline">
-              View all <ChevronRight className="size-4" />
+            <Link href="/vendor/services" className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[14px] font-semibold text-primary hover:underline">
+              See all <ChevronRight className="size-4" />
             </Link>
           </div>
           <table className="w-full text-left text-[14px]">

@@ -75,9 +75,9 @@ export function HomeOverview({ children }: { children: ReactNode }) {
       <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
         {/* Active bookings */}
         <section className={portalCard}>
-          <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">
+          <div className="flex items-center justify-between gap-3 border-b-2 border-line px-4 py-3">
             <h3 className="text-[18px] font-extrabold tracking-tight text-ink">Active Bookings</h3>
-            <Link href="/dashboard/bookings" className="inline-flex items-center gap-1 text-[14px] font-bold text-primary hover:underline">
+            <Link href="/dashboard/bookings" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[14px] font-bold text-primary hover:underline">
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
