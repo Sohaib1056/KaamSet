@@ -381,7 +381,7 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
         </div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[15px] text-muted">
-            <span className="font-bold text-ink">{results.length}</span> professionals found
+            <span className="font-bold text-ink">{results.length}</span> {results.length === 1 ? "professional" : "professionals"} found
             {sort === "recommended" && homeKm && homeKm.size > 0 && <span> · those near your home first</span>}
           </p>
           <div className="flex items-center gap-2 text-sm">

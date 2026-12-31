@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, CircleAlert, CircleCheck, Eye, EyeOff, Loader2, Lock, Mail, Phone, Store, User } from "lucide-react";
 import { Field, inputClass } from "./ui";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 import { api, ApiError, type ApiUser } from "@/lib/api";
 import { isEmail, portalHome, safeNext, signInAs, signInTo, signUpTo } from "@/lib/session";
 
@@ -54,7 +54,7 @@ export function AuthForm({ mode, initialRole = "customer" }: { mode: Mode; initi
     if (mode === "register" && !/^03\d{9}$/.test(phone.replace(/[\s-]/g, ""))) next.phone = "Enter a mobile number like 0300 1234567";
     if (password.length < 8) next.password = "Use at least 8 characters";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
     setBusy(true);
     try {
       const { user } =

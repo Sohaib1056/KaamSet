@@ -33,7 +33,7 @@ const config: PortalConfig = {
   mobileBar: [home, bookings, services, messages],
   app: {
     tabs: [home, bookings, messages, { href: "/vendor/account", label: "Account", icon: CircleUserRound }],
-    action: { href: "/vendor/jobs", label: "Customer needs", short: "Find Work", icon: BriefcaseBusiness },
+    action: { href: "/vendor/jobs", label: "Find Work", short: "Find Work", icon: BriefcaseBusiness },
   },
 };
 

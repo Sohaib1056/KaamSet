@@ -11,7 +11,7 @@ import { whenLabel } from "@/lib/bookings";
 import { startOptions, type BoardJob, type JobBoard as Board } from "@/lib/job-posts";
 import { useRealtime } from "@/lib/realtime";
 import { useApi } from "@/lib/use-api";
-import { cn, formatPKR } from "@/lib/utils";
+import { cn, formatPKR, showFirstError } from "@/lib/utils";
 
 type Tab = "near" | "sent";
 type OfferBody = { message: string; estimateFrom: number | null; estimateTo: number | null; canStart: string };
@@ -230,7 +230,7 @@ function OfferForm({ onSend, onCancel }: { onSend: (o: OfferBody) => Promise<voi
       else if (b < a) e.estimate = "The second amount should be the same or higher.";
     }
     setErrors(e);
-    if (Object.keys(e).length) return;
+    if (Object.keys(e).length) return showFirstError();
     setBusy(true);
     try {
       await onSend({ message: message.trim(), estimateFrom: from && to ? a : null, estimateTo: from && to ? b : null, canStart: start });

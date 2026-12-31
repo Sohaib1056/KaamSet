@@ -12,7 +12,7 @@ import { whenLabel } from "@/lib/bookings";
 import { postStatusLabel, type JobPost, type Offer } from "@/lib/job-posts";
 import { useRealtime } from "@/lib/realtime";
 import { useApi } from "@/lib/use-api";
-import { cn, formatPKR, unsplash } from "@/lib/utils";
+import { cn, formatPKR, unsplash, plural } from "@/lib/utils";
 import { Photo } from "@/components/photo";
 
 type Sort = "newest" | "rating" | "estimate";
@@ -224,7 +224,7 @@ function Offers({ job, onChange }: { job: JobPost; onChange: (job: JobPost) => v
                     </p>
                     <p className="text-[13px] text-ink/80">{v.trade} · sent {whenLabel(o.createdAt)}</p>
                     <p className="mt-0.5 inline-flex items-center gap-1 text-[13px] font-semibold text-ink">
-                      <Star className="size-3.5 fill-star text-star" /> {v.rating.toFixed(1)} <span className="font-normal text-ink/70">({v.reviews} reviews)</span>
+                      <Star className="size-3.5 fill-star text-star" /> {v.rating.toFixed(1)} <span className="font-normal text-ink/70">({plural(v.reviews, "review")})</span>
                     </p>
                   </div>
                   {st === "accepted" && <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[12px] font-bold text-white"><Check className="size-3.5" /> Chosen</span>}

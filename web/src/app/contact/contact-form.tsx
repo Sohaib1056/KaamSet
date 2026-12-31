@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { Button, Field, inputClass } from "@/components/ui";
 import { Dropdown } from "@/components/dropdown";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 import { cardClass } from "@/components/green-hero";
 import { api, ApiError } from "@/lib/api";
 
@@ -24,7 +24,7 @@ export function ContactForm() {
     if (!/^03\d{9}$/.test(phone.replace(/[\s-]/g, ""))) next.phone = "Enter a mobile number like 0300 1234567";
     if (message.trim().length < 10) next.message = "Tell us a little more";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
     setSending(true);
     try {
       await api("/contact", { method: "POST", body: { name, phone, topic, message } });

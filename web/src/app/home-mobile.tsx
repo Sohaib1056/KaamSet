@@ -149,6 +149,7 @@ export function HomeMobile({ categories, vendors }: { categories: Category[]; ve
             title="Get customers near you"
             cta="Join free"
             photo={images.vendorBanner}
+            focus="object-[74%_22%]"
           />
         </section>
       </div>

@@ -9,7 +9,7 @@ import { api, ApiError, type Upload } from "@/lib/api";
 import { whenOptions, type JobPost } from "@/lib/job-posts";
 import { AreaInput, areaProblem } from "@/components/area-input";
 import { Dropdown } from "@/components/dropdown";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 
 type Form = { category: string; title: string; area: string; when: string; budget: string; details: string };
 type Errors = Partial<Record<keyof Form | "photos" | "form", string>>;
@@ -43,7 +43,7 @@ export function PostJobForm({ categories, areas }: { categories: { slug: string;
     if (form.budget && Number(form.budget) < 100) next.budget = "Enter a budget of at least PKR 100, or leave it empty";
     if (form.details.trim().length < 20) next.details = "Add a little more detail (at least 20 letters) so professionals can reply with a price";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
 
     setBusy(true);
     try {

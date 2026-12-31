@@ -81,6 +81,7 @@ export function PhotoBanner({
   title,
   cta,
   photo,
+  focus = "object-center",
   tone = "gradient",
 }: {
   href: string;
@@ -88,6 +89,8 @@ export function PhotoBanner({
   title: string;
   cta: string;
   photo: string;
+  /** Where the person is in a wide photo, e.g. "object-[74%_25%]". */
+  focus?: string;
   tone?: "gradient" | "forest";
 }) {
   return (
@@ -106,7 +109,7 @@ export function PhotoBanner({
         </span>
       </span>
       <span className="absolute inset-y-3 right-3 w-[36%] overflow-hidden rounded-2xl">
-        <Image src={photo} alt="" fill sizes="36vw" className="object-cover" />
+        <Image src={photo} alt="" fill sizes="36vw" className={cn("object-cover", focus)} />
       </span>
     </Link>
   );

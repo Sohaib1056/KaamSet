@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Star, Check, Clock, LoaderCircle, CircleX, Hourglass, BadgeCheck } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, plural } from "@/lib/utils";
 import type { JobStatus } from "@/lib/data";
 
 type ButtonProps = {
@@ -54,7 +54,7 @@ export function Rating({ value, count, className }: { value: number; count?: num
     <span className={cn("inline-flex items-center gap-1 text-sm", className)}>
       <Star className="size-4 fill-star text-star" aria-hidden />
       <span className="font-semibold text-ink">{value.toFixed(1)}</span>
-      {count !== undefined && <span className="text-muted">({count} reviews)</span>}
+      {count !== undefined && <span className="text-muted">({plural(count, "review")})</span>}
     </span>
   );
 }

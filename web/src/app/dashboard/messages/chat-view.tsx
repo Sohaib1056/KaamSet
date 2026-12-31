@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CalendarCheck, FileText, Search } from "lucide-react";
+import { CalendarCheck, ClipboardList, FileText, Search } from "lucide-react";
 import { ChatBox } from "@/components/chat-box";
 
 /** Customer messages: opened from a professional's profile with ?with=<their slug>, it starts that chat. */
@@ -16,7 +16,10 @@ export function ChatView() {
         c.person.slug
           ? [
               { label: "Profile", href: `/vendors/${c.person.slug}` },
-              { label: "Book", href: `/dashboard/book/${c.person.slug}`, primary: true, icon: <CalendarCheck className="size-4" /> },
+              // With a booking already made, the button opens it instead of starting another.
+              c.booking
+                ? { label: "Booking", href: `/dashboard/bookings/${c.booking.number}`, primary: true, icon: <ClipboardList className="size-4" /> }
+                : { label: "Book", href: `/dashboard/book/${c.person.slug}`, primary: true, icon: <CalendarCheck className="size-4" /> },
             ]
           : []
       }

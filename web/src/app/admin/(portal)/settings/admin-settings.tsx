@@ -8,7 +8,7 @@ import { SettingRow, Toggle, settingInput } from "@/components/settings-ui";
 import { ApiError, api } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { errorText, stampLabel, type AuditEntry, type SiteSettings, type TeamMember, type TeamRole as Role } from "@/lib/admin-api";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 import { AccountSecurity } from "@/components/account-security";
 
 const roleText: Record<Role, string> = {
@@ -54,7 +54,7 @@ function Settings({ initial }: { initial: SiteSettings }) {
     if (Number(prices.Featured) <= Number(prices.Verified)) e.Featured = "Featured should cost more than Verified.";
     setErrors(e);
     setFailed("");
-    if (Object.keys(e).length) return;
+    if (Object.keys(e).length) return showFirstError();
     setBusy(true);
     try {
       const next = await api<SiteSettings>("/admin/settings", {

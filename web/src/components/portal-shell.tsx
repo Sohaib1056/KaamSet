@@ -68,6 +68,11 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
   const parent = sub?.[2]?.(path) ?? (current && current.href !== path ? current.href : all.find((i) => i.href !== path && onPage(path, i.href, home) && i.href !== home)?.href ?? home);
   const name = session?.name ?? fallbackName;
   const atHome = path === home;
+  // A tab's own screen is a top level, like in an app: no back arrow there.
+  const appLink = app ? [...app.tabs, app.action].find((t) => t.href === path) : undefined;
+  const atTab = !atHome && !!appLink;
+  // On phones a tab's screen carries the same name as its tab.
+  const appTitle = (atTab ? appLink?.label : undefined) ?? title;
 
   const nav = (
     <div className="flex h-full flex-col">
@@ -131,8 +136,8 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
           )}
         >
           {app ? (
-            // App bar: the logo on the home screen, a back arrow everywhere else.
-            atHome ? (
+            // App bar: the logo on the home screen, the title alone on a tab, a back arrow everywhere else.
+            atTab ? null : atHome ? (
               <Link href={home} className="flex items-center gap-2 lg:hidden" aria-label="KaamSet home">
                 <LogoMark className="h-8" />
                 <span className="text-[20px] font-extrabold tracking-tight text-ink">KaamSet</span>
@@ -147,7 +152,10 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
               <Menu className="size-5" />
             </button>
           )}
-          <h1 className={cn("text-[19px] font-extrabold tracking-tight text-ink", app && "max-lg:truncate max-lg:text-[18px]", app && atHome && "max-lg:hidden")}>{title}</h1>
+          <h1 className={cn("text-[19px] font-extrabold tracking-tight text-ink", app && "max-lg:truncate max-lg:text-[18px]", app && atHome && "max-lg:hidden", atTab && "max-lg:pl-1 max-lg:text-[22px]")}>
+            <span className="lg:hidden">{appTitle}</span>
+            <span className="max-lg:hidden">{title}</span>
+          </h1>
           <div className="flex-1" />
           <NoticeBell notices={notices} onRead={read} />
           <Link href={profileHref} className={cn("flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 transition hover:bg-mint md:pr-3", app && "max-lg:hidden")}>

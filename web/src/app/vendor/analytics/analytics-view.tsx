@@ -6,7 +6,7 @@ import { ArrowDown, Clock, Eye, Lightbulb, MapPin, Search, TrendingUp, Wrench } 
 import { CardTitle, LoadState, portalCard } from "@/components/portal-ui";
 import { useApi } from "@/lib/use-api";
 import type { VendorAnalytics } from "@/lib/vendor-stats";
-import { cn } from "@/lib/utils";
+import { cn, plural } from "@/lib/utils";
 
 const periods = [
   { days: 7, label: "Last 7 Days" },
@@ -78,7 +78,7 @@ function Numbers({ a }: { a: VendorAnalytics }) {
         <div className={cn(portalCard, "p-3.5")}>
           <p className="text-[13px] font-bold text-ink/75">Accepted</p>
           <p className="mt-0.5 text-[24px] font-extrabold text-ink">{pct(a.accepted, a.requests)}%</p>
-          <p className="text-[12px] text-ink/70">{a.accepted} of {a.requests} requests</p>
+          <p className="text-[12px] text-ink/70">{a.accepted} of {plural(a.requests, "request")}</p>
         </div>
         <div className={cn(portalCard, "p-3.5")}>
           <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink/75"><Clock className="size-4" /> Reply time</p>

@@ -6,7 +6,7 @@ import { outlineBtn, primaryBtn } from "@/components/portal-ui";
 import { settingInput } from "@/components/settings-ui";
 import { api, ApiError } from "@/lib/api";
 import { signIn, useSession } from "@/lib/session";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 
 /**
  * The account's mobile number, with a Change button: the new number and the current password.
@@ -26,7 +26,7 @@ export function PhoneField({ phone: initial, hint }: { phone: string | null; hin
     if (!/^03\d{9}$/.test(form.phone.replace(/[\s-]/g, ""))) next.phone = "Enter a mobile number like 0300 1234567.";
     if (!form.current) next.current = "Enter your current password.";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
     setBusy(true);
     try {
       const res = await api<{ phone: string; recheck: boolean }>("/auth/phone", { method: "POST", body: form });

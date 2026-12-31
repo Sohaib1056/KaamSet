@@ -237,7 +237,7 @@ function Detail({ booking, onChange, onReload }: { booking: CustomerBooking; onC
                 <p className="text-[13px] text-ink/80">{v.trade}</p>
                 {v.phone && (
                   <a href={`tel:${v.phone}`} className="mt-0.5 inline-flex items-center gap-1 text-[13px] font-bold text-primary hover:underline">
-                    <Phone className="size-3.5" /> {v.phone}
+                    <Phone className="size-3.5" /> <span className="tabular-nums">{v.phone.replace(/^(\d{4})(\d+)$/, "$1 $2")}</span>
                   </a>
                 )}
               </div>

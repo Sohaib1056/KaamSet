@@ -272,7 +272,8 @@ function Detail({ job, onChange, onReload }: { job: VendorBooking; onChange: (jo
             <div className="mt-3 flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-[14px] text-ink">
               {accepted && job.customer.phone ? (
                 <>
-                  <Phone className="size-4 text-primary" /> <a href={`tel:${job.customer.phone}`} className="font-bold hover:text-primary">{job.customer.phone}</a>
+                  <Phone className="size-4 text-primary" /> <a href={`tel:${job.customer.phone}`} className="font-bold tabular-nums hover:text-primary">{job.customer.phone.replace(/^(\d{4})(\d+)$/, "$1 $2")}</a>
+                  <a href={`tel:${job.customer.phone}`} className="ml-auto rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-white">Call</a>
                 </>
               ) : (
                 <>

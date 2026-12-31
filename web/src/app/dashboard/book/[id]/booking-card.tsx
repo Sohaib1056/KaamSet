@@ -12,14 +12,14 @@ import { api, ApiError } from "@/lib/api";
 import { clockLabel, dayLabel, type Availability, type CustomerBooking } from "@/lib/bookings";
 import type { Service } from "@/lib/data";
 import { useApi } from "@/lib/use-api";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 
 type Props = { vendorId: string; vendorName: string; services: Service[]; areas: string[]; city: string };
 
-/** "Today", "Tmrw" or "Sat" on the day buttons. */
+/** "Today", "Tomorrow" or "Sat" on the day buttons. */
 function shortDay(d: { date: string; weekDay: string }) {
   const label = dayLabel(`${d.date}T12:00:00+05:00`);
-  return label === "Today" ? label : label === "Tomorrow" ? "Tmrw" : d.weekDay;
+  return label === "Today" ? label : label === "Tomorrow" ? label : d.weekDay;
 }
 
 /** Loads the professional's free visit times, and the old booking when booking again. */
@@ -76,7 +76,7 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
     if (address.trim().length < 5) next.address = "Enter your house and street";
     if (details.trim().length < 5) next.details = "Describe the work in a few words";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
 
     setBusy(true);
     try {
@@ -95,7 +95,9 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
         <CircleCheck className="mx-auto size-14 text-brand" />
         <h2 className="mt-3 text-2xl font-bold">Request Sent</h2>
         <p className="mt-2 text-muted">
-          {vendorName} will confirm your {service?.title.toLowerCase()} request for {dayLabel(sent.visitStart).toLowerCase()} at {clockLabel(time)}. Check your booking for their answer.
+          {vendorName} will reply to your request for <b className="text-ink">{service?.title}</b>. We will let you know when they answer.</p>
+        <p className="mx-auto mt-3 w-fit rounded-full bg-mint px-3 py-1 text-sm font-bold text-primary">
+          {dayLabel(sent.visitStart)}, {clockLabel(time)}
         </p>
         <div className="mt-6 grid gap-3">
           <Link href={`/dashboard/bookings/${sent.id}`} className={buttonClass({ className: "w-full" })}>View Booking {sent.ref}</Link>
@@ -110,8 +112,8 @@ function Form({ vendorId, vendorName, services, areas, city, availability, repea
   return (
     <form onSubmit={submit} noValidate className="min-w-0 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-xl shadow-ink/5 max-lg:rounded-2xl max-lg:p-4 max-lg:shadow-none md:p-6">
       <div>
-        <h2 className="text-xl font-bold">Book a Visit</h2>
-        <p className="text-sm text-muted">Free to request. Each visit is {availability.visitHours === 1 ? "1 hour" : `${availability.visitHours} hours`}. Agree the price with the professional, then pay in cash after the work.</p>
+        <h2 className="text-xl font-bold max-lg:sr-only">Book a Visit</h2>
+        <p className="text-sm text-muted max-lg:rounded-xl max-lg:bg-mint max-lg:px-3 max-lg:py-2.5 max-lg:text-[13px] max-lg:text-ink/75">Free to request. Each visit is {availability.visitHours === 1 ? "1 hour" : `${availability.visitHours} hours`}. Agree the price with the professional, then pay in cash after the work.</p>
       </div>
 
       {repeat && (

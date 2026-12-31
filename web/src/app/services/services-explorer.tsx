@@ -18,7 +18,7 @@ import {
 import { CategoryIcon } from "@/components/category-icon";
 import { Dropdown } from "@/components/dropdown";
 import type { Category } from "@/lib/data";
-import { cn, unsplash } from "@/lib/utils";
+import { cn, unsplash, plural } from "@/lib/utils";
 
 type Type = "home" | "care" | "work";
 type Place = "home" | "shop" | "online";
@@ -330,7 +330,7 @@ function ServiceCard({ c }: { c: Category }) {
           )}
         </div>
         {d && <p className="mt-2 text-[15px] leading-6 text-muted max-sm:hidden">{d.text}</p>}
-        <p className="mt-1 text-[13px] font-semibold text-muted sm:mt-2 sm:text-sm sm:text-ink">{c.vendors} professionals</p>
+        <p className="mt-1 text-[13px] font-semibold text-muted sm:mt-2 sm:text-sm sm:text-ink">{plural(c.vendors, "professional")}</p>
         {d && (
           <div className="mt-4 flex flex-wrap gap-1.5 max-sm:hidden">
             {d.sameDay && (

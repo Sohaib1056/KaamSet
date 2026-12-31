@@ -8,7 +8,7 @@ import { Dropdown } from "@/components/dropdown";
 import { PhotoPicker } from "@/components/photo-picker";
 import { outlineBtn, portalCard, primaryBtn } from "@/components/portal-ui";
 import { api, ApiError, type Upload } from "@/lib/api";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 
 const whenOptions = ["As soon as possible", "This week", "Next week", "Just asking for now"];
 const MAX_PHOTOS = 4;
@@ -46,7 +46,7 @@ export function QuoteForm({
     if (!area) next.area = "Choose your area.";
     if (!when) next.whenNeeded = "Choose when you need it.";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
 
     setBusy(true);
     try {
@@ -84,8 +84,8 @@ export function QuoteForm({
   return (
     <form onSubmit={submit} noValidate className={cn(portalCard, "h-fit space-y-4 p-4 md:p-5")}>
       <div>
-        <h1 className="text-[22px] font-extrabold text-ink">Get a quotation from {first}</h1>
-        <p className="text-[14px] text-ink/80">Free and no promise to book. You get a rough price range, not a fixed price.</p>
+        <h1 className="text-[22px] font-extrabold text-ink max-lg:sr-only">Get a quotation from {first}</h1>
+        <p className="text-[14px] text-ink/80 max-lg:rounded-xl max-lg:bg-mint max-lg:px-3 max-lg:py-2.5 max-lg:text-[13px] max-lg:text-ink/75">Free and no promise to book. You get a rough price range, not a fixed price.</p>
       </div>
 
       <div>

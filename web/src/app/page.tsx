@@ -15,7 +15,7 @@ import { SearchBar } from "@/components/search-bar";
 import { ButtonLink, Verified } from "@/components/ui";
 import { listCategories, listCities, listVendors } from "@/lib/catalog";
 import { images } from "@/lib/images";
-import { cn, unsplash } from "@/lib/utils";
+import { cn, unsplash, plural } from "@/lib/utils";
 import { Photo } from "@/components/photo";
 import { HomeMobile } from "./home-mobile";
 
@@ -256,7 +256,7 @@ export default async function Home() {
                 <span className="mt-2.5 flex items-center gap-1.5 text-[15px]">
                   <Star className="size-[18px] fill-star text-star" />
                   <span className="font-bold">{v.rating}</span>
-                  <span className="text-ink/60">({v.reviews} reviews)</span>
+                  <span className="text-ink/60">({plural(v.reviews, "review")})</span>
                 </span>
                 <span className="mt-3 inline-flex w-fit rounded-lg bg-mint px-3 py-1.5 text-[15px] font-semibold text-ink">
                   {v.experience} years experience

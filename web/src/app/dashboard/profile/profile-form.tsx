@@ -11,7 +11,7 @@ import { Avatar } from "@/components/portal-shell";
 import { api, ApiError } from "@/lib/api";
 import { signIn, signOutTo, useSession } from "@/lib/session";
 import { useApi } from "@/lib/use-api";
-import { cn } from "@/lib/utils";
+import { cn, showFirstError } from "@/lib/utils";
 
 type Alerts = { booking: boolean; chat: boolean; offers: boolean };
 type CustomerProfile = { name: string; email: string; phone: string | null; location: Point | null; alerts: Alerts };
@@ -45,7 +45,7 @@ function Editor({ initial, onSaved }: { initial: CustomerProfile; onSaved: (p: C
     const next: Record<string, string> = {};
     if (shownName.trim().length < 3) next.name = "Enter your full name";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return showFirstError();
 
     setSaving(true);
     try {
