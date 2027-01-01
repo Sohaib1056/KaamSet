@@ -92,6 +92,11 @@ export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compar
           <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden /> {v.area}{v.distanceKm !== undefined && ` · ${v.distanceKm} km away`}</span>
           <span>{v.experience} years experience</span>
         </div>
+        {/* Phones: availability here, so the buttons below have room */}
+        <span className={cn("mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-semibold sm:hidden", v.available ? "text-primary" : "text-amber-700")}>
+          <span className={cn("size-2 rounded-full", v.available ? "bg-brand" : "bg-warning")} aria-hidden />
+          {v.available ? "Available today" : "Busy today"} · replies in {v.replyTime}
+        </span>
         <div className="mt-3 flex flex-wrap gap-2 max-sm:hidden">
           {v.checks.map((c) => (
             <span key={c} className="rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-primary">{c}</span>
@@ -99,7 +104,7 @@ export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compar
         </div>
       </div>
       <div className="col-span-2 flex items-center justify-between gap-3 border-t border-line pt-3 sm:w-40 sm:flex-col sm:items-stretch sm:justify-center sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
-        <div>
+        <div className="max-sm:hidden">
           {v.available ? (
             <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
               <span className="size-2 rounded-full bg-brand" aria-hidden /> Available today
@@ -117,7 +122,7 @@ export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compar
             onClick={onCompare}
             aria-pressed={compared}
             className={cn(
-              "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border-2 px-3 text-sm font-semibold transition",
+              "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border-2 px-3 text-sm font-semibold transition max-sm:h-11 max-sm:flex-1 max-sm:rounded-xl",
               compared ? "border-primary bg-mint text-primary" : "border-line text-ink hover:border-primary/50",
             )}
           >
@@ -129,7 +134,7 @@ export function VendorResultCard({ v, compared, onCompare }: { v: Vendor; compar
         )}
         <Link
           href={`/vendors/${v.id}#book`}
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-white hover:bg-primary-hover sm:h-12"
+          className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-5 font-semibold text-white hover:bg-primary-hover max-sm:flex-1 sm:h-12"
         >
           Book Visit
         </Link>

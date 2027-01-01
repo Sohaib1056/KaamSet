@@ -132,7 +132,7 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
         <header
           className={cn(
             "sticky top-0 z-30 flex h-14 items-center gap-3 border-b-2 border-line bg-white/95 px-4 backdrop-blur md:px-6",
-            app && "max-lg:h-[60px] max-lg:gap-2 max-lg:border-b max-lg:px-3 max-lg:pt-[env(safe-area-inset-top)]",
+            app && "max-lg:h-[calc(60px+env(safe-area-inset-top))] max-lg:gap-2 max-lg:border-0 max-lg:bg-forest max-lg:px-3 max-lg:pt-[env(safe-area-inset-top)] max-lg:text-white max-lg:backdrop-blur-none",
           )}
         >
           {app ? (
@@ -140,10 +140,12 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
             atTab ? null : atHome ? (
               <Link href={home} className="flex items-center gap-2 lg:hidden" aria-label="KaamSet home">
                 <LogoMark className="h-8" />
-                <span className="text-[20px] font-extrabold tracking-tight text-ink">KaamSet</span>
+                <span className="text-[21px] font-extrabold tracking-tight text-white">
+                  Kaam<span className="text-[#86efac]">Set</span>
+                </span>
               </Link>
             ) : (
-              <Link href={parent} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full text-ink transition active:bg-mint lg:hidden">
+              <Link href={parent} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full text-white transition active:bg-white/10 lg:hidden">
                 <ArrowLeft className="size-[22px]" />
               </Link>
             )
@@ -152,12 +154,12 @@ export function PortalShell({ config, children }: { config: PortalConfig; childr
               <Menu className="size-5" />
             </button>
           )}
-          <h1 className={cn("text-[19px] font-extrabold tracking-tight text-ink", app && "max-lg:truncate max-lg:text-[18px]", app && atHome && "max-lg:hidden", atTab && "max-lg:pl-1 max-lg:text-[22px]")}>
+          <h1 className={cn("text-[19px] font-extrabold tracking-tight text-ink", app && "max-lg:truncate max-lg:text-[18px] max-lg:text-white", app && atHome && "max-lg:hidden", atTab && "max-lg:pl-1 max-lg:text-[22px]")}>
             <span className="lg:hidden">{appTitle}</span>
             <span className="max-lg:hidden">{title}</span>
           </h1>
           <div className="flex-1" />
-          <NoticeBell notices={notices} onRead={read} />
+          <NoticeBell notices={notices} onRead={read} onGreen={!!app} />
           <Link href={profileHref} className={cn("flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 transition hover:bg-mint md:pr-3", app && "max-lg:hidden")}>
             <Avatar name={name} photo={session?.photo} />
             <span className="hidden text-[14px] font-semibold text-ink md:block">{name}</span>

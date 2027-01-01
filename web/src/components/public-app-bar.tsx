@@ -28,8 +28,8 @@ const titles: [string, string][] = [
 ];
 
 /**
- * The public pages' top bar on phones, as in an app: the logo on the home page, a back arrow and the
- * page name everywhere else. Tablets and laptops keep the website header.
+ * The public pages' top bar on phones, as in an app: green, joined to the green top of the page, with the logo on
+ * the home page and a back arrow and the page name everywhere else. Tablets and laptops keep the website header.
  */
 export function PublicAppBar() {
   const path = usePathname();
@@ -43,28 +43,30 @@ export function PublicAppBar() {
   const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
 
   return (
-    <header className="sticky top-0 z-40 flex h-[60px] items-center gap-2 border-b border-line bg-white/95 px-3 pt-[env(safe-area-inset-top)] backdrop-blur md:hidden">
+    <header className="sticky top-0 z-40 flex h-[calc(60px+env(safe-area-inset-top))] items-center gap-2 bg-forest px-3 pt-[env(safe-area-inset-top)] text-white md:hidden">
       {home ? (
         <Link href="/" className="flex items-center gap-2" aria-label="KaamSet home">
           <LogoMark className="h-8" />
-          <span className="text-[20px] font-extrabold tracking-tight text-ink">KaamSet</span>
+          <span className="text-[21px] font-extrabold tracking-tight">
+            Kaam<span className="text-[#86efac]">Set</span>
+          </span>
         </Link>
       ) : (
         <>
-          <button type="button" onClick={back} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full text-ink active:bg-mint">
+          <button type="button" onClick={back} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full active:bg-white/10">
             <ArrowLeft className="size-[22px]" />
           </button>
-          <h1 className="truncate text-[18px] font-extrabold tracking-tight text-ink">{name}</h1>
+          <h1 className="truncate text-[18px] font-extrabold tracking-tight">{name}</h1>
         </>
       )}
       <div className="flex-1" />
       {session ? (
-        <Link href={portalHome(session.role)} aria-label="My account" className="rounded-full p-0.5 active:bg-mint">
-          <Avatar name={session.name} photo={session.photo} />
+        <Link href={portalHome(session.role)} aria-label="My account" className="rounded-full p-0.5 active:bg-white/10">
+          <Avatar name={session.name} photo={session.photo} className="ring-2 ring-white/40" />
         </Link>
       ) : (
         home && (
-          <Link href="/login" className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-[14px] font-bold text-white active:bg-primary-hover">
+          <Link href="/login" className="inline-flex h-9 items-center rounded-full bg-white px-4 text-[14px] font-bold text-forest active:bg-white/85">
             Sign In
           </Link>
         )

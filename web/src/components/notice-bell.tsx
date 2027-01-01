@@ -17,8 +17,8 @@ const icons: Record<NoticeKind, typeof Bell> = {
   alert: AlertTriangle,
 };
 
-/** Bell in the portal top bar: opens a list of recent notifications, which arrive live. */
-export function NoticeBell({ notices, onRead }: { notices: Notices | null; onRead: (id?: string) => void }) {
+/** Bell in the portal top bar: opens a list of recent notifications, which arrive live. `onGreen`: white on the green phone app bar. */
+export function NoticeBell({ notices, onRead, onGreen }: { notices: Notices | null; onRead: (id?: string) => void; onGreen?: boolean }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const items = notices?.items ?? [];
@@ -45,11 +45,11 @@ export function NoticeBell({ notices, onRead }: { notices: Notices | null; onRea
         onClick={() => setOpen(!open)}
         aria-label={unread ? `Notifications, ${unread} new` : "Notifications"}
         aria-expanded={open}
-        className={cn("relative grid size-9 place-items-center rounded-lg transition hover:bg-mint hover:text-primary", open ? "bg-mint text-primary" : "text-ink/70")}
+        className={cn("relative grid size-9 place-items-center rounded-lg transition hover:bg-mint hover:text-primary", open ? "bg-mint text-primary" : "text-ink/70", onGreen && "max-lg:size-10 max-lg:rounded-full max-lg:bg-white/10 max-lg:text-white max-lg:hover:bg-white/15 max-lg:hover:text-white")}
       >
-        <Bell className="size-[18px]" />
+        <Bell className={cn("size-[18px]", onGreen && "max-lg:size-5")} />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
+          <span className={cn("absolute -right-0.5 -top-0.5 grid min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white", onGreen && "max-lg:ring-forest")}>
             {unread}
           </span>
         )}

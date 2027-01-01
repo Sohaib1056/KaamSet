@@ -295,15 +295,15 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
       <section className="relative overflow-hidden bg-gradient-to-br from-forest via-[#145c32] to-primary text-white max-md:rounded-b-[28px] md:-mt-[84px]">
         <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 -right-16 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <div className="container-page relative pb-16 pt-4 text-center md:pb-24 md:pt-[124px]">
+        <div className="container-page relative pb-5 pt-3 text-center md:pb-24 md:pt-[124px]">
           <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#86efac] max-md:hidden">KaamSet</p>
-          <h1 className="mx-auto mt-2 max-w-3xl text-[24px] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[42px]">
+          <h1 className="mx-auto mt-2 max-w-3xl text-[24px] max-md:sr-only font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[42px]">
             {activeCategory ? `${activeCategory.name} professionals` : "Find a professional"}
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/85 max-md:hidden md:text-[17px]">
             Compare ratings and reviews, then book the right one.
           </p>
-          <div className="mx-auto mt-4 flex max-w-3xl flex-col gap-1 rounded-3xl bg-white p-1.5 md:mt-7 md:gap-2 md:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
+          <div className="mx-auto flex max-w-3xl md:mt-7 flex-col gap-1 rounded-3xl bg-white p-1.5 md:gap-2 md:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
             <label className="relative flex-1">
               <span className="sr-only">Search</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
@@ -332,8 +332,8 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
         </div>
       </section>
 
-      {/* Filters card */}
-      <div className="container-page relative z-20 -mt-12 md:-mt-14">
+      {/* Filters card. Phones open the same filters in a sheet from the Filters button. */}
+      <div className="container-page relative z-20 -mt-12 max-md:hidden md:-mt-14">
         <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_24px_60px_-30px_rgba(17,43,32,0.45)] md:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-[16px] font-bold text-ink">
@@ -384,28 +384,36 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
             <span className="font-bold text-ink">{results.length}</span> {results.length === 1 ? "professional" : "professionals"} found
             {sort === "recommended" && homeKm && homeKm.size > 0 && <span> · those near your home first</span>}
           </p>
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex items-center gap-2 text-sm max-md:w-full">
+            <button
+              type="button"
+              onClick={() => setShowFilters(true)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-line bg-white px-3.5 font-semibold text-ink md:hidden"
+            >
+              <SlidersHorizontal className="size-4 text-primary" aria-hidden /> Filters
+              {chips.length > 0 && <span className="grid size-5 place-items-center rounded-full bg-primary text-[11px] font-bold text-white">{chips.length}</span>}
+            </button>
             <button
               type="button"
               onClick={() => setShowMap((x) => !x)}
               aria-pressed={showMap}
               className={cn(
-                "inline-flex h-10 items-center gap-1.5 rounded-full border-2 px-4 font-semibold transition",
+                "inline-flex h-10 items-center gap-1.5 rounded-full border-2 px-4 font-semibold transition max-md:px-3.5",
                 showMap ? "border-primary bg-primary text-white" : "border-line bg-white text-ink hover:border-primary/40",
               )}
             >
-              {showMap ? <List className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />} {showMap ? "Hide Map" : "Show Map"}
+              {showMap ? <List className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />} <span className="max-md:hidden">{showMap ? "Hide" : "Show"}</span> Map
             </button>
             <span className="hidden text-muted sm:inline">Sort by</span>
             <Dropdown
               variant="pill"
               aria-label="Sort by"
               align="right"
-              className="w-52"
+              className="w-52 max-md:w-auto max-md:min-w-0 max-md:flex-1"
               value={sort}
               onChange={(v) => changeSort(v as Sort)}
               options={[
-                { value: "recommended", label: "Recommended" },
+                { value: "recommended", label: "Best match" },
                 { value: "nearest", label: locating ? "Finding you…" : "Nearest to me" },
                 { value: "rating", label: "Highest rated" },
                 { value: "reviews", label: "Most reviews" },
@@ -467,6 +475,34 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
           <BadgeCheck className="size-4 text-primary" aria-hidden /> Price levels are a guide only. You agree the final price with the professional before work starts.
         </p>
       </div>
+
+      {/* Phones: the filters in a sheet from the bottom, as in an app */}
+      {showFilters && (
+        <div className="fixed inset-0 z-50 flex items-end md:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+          <button type="button" aria-label="Close filters" onClick={() => setShowFilters(false)} className="absolute inset-0 bg-ink/50" />
+          <div className="relative flex max-h-[88vh] w-full flex-col rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)]">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <p className="text-[17px] font-extrabold text-ink">Filters</p>
+              <div className="flex items-center gap-1">
+                {chips.length > 0 && (
+                  <button type="button" onClick={clearAll} className="h-9 rounded-full px-3 text-[14px] font-semibold text-primary active:bg-mint">
+                    Clear all
+                  </button>
+                )}
+                <button type="button" onClick={() => setShowFilters(false)} aria-label="Close" className="grid size-9 place-items-center rounded-full text-ink active:bg-mint">
+                  <X className="size-5" />
+                </button>
+              </div>
+            </div>
+            <div className="overflow-y-auto px-4 py-4">{filters}</div>
+            <div className="border-t border-line px-4 py-3">
+              <button type="button" onClick={() => setShowFilters(false)} className="h-12 w-full rounded-xl bg-primary text-[15px] font-bold text-white active:bg-primary-hover">
+                Show {results.length} {results.length === 1 ? "professional" : "professionals"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {compare.length > 0 && (
         <div className="fixed inset-x-0 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 px-3 md:bottom-5">
