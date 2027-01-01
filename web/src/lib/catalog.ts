@@ -10,13 +10,26 @@ export { replyTime } from "./vendor-cards";
  */
 const API = (process.env.API_URL ?? "http://localhost:4000").trim().replace(/\/+$/, "");
 
+/** Waits between tries while the API restarts (a deploy of the API and of the website often run at the same time). */
+const RETRY_MS = [3000, 6000, 10000, 15000];
+
 async function get<T>(path: string): Promise<T | null> {
   // The API answers only the website: the shared secret goes with every call (see src/proxy.ts).
   const secret = process.env.PROXY_SECRET;
-  const res = await fetch(`${API}/api/v1${path}`, secret ? { headers: { "x-kaamset-proxy": secret } } : undefined);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`KaamSet API answered ${res.status} for ${path}`);
-  return (await res.json()) as T;
+  for (let i = 0; ; i++) {
+    let res: Response | null = null;
+    try {
+      res = await fetch(`${API}/api/v1${path}`, secret ? { headers: { "x-kaamset-proxy": secret } } : undefined);
+    } catch (e) {
+      if (i >= RETRY_MS.length) throw e;
+    }
+    if (res) {
+      if (res.status === 404) return null;
+      if (res.ok) return (await res.json()) as T;
+      if (res.status < 500 || i >= RETRY_MS.length) throw new Error(`KaamSet API answered ${res.status} for ${path}`);
+    }
+    await new Promise((done) => setTimeout(done, RETRY_MS[i]));
+  }
 }
 
 // ───────────── Shapes the API returns ─────────────
