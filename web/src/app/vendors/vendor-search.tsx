@@ -303,7 +303,7 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/85 max-md:hidden md:text-[17px]">
             Compare ratings and reviews, then book the right one.
           </p>
-          <div className="mx-auto flex max-w-3xl md:mt-7 flex-col gap-1 rounded-3xl bg-white p-1.5 md:gap-2 md:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
+          <div className="mx-auto flex max-w-3xl flex-col gap-1 rounded-2xl bg-white p-1 md:mt-7 md:gap-2 md:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:flex-row sm:items-center sm:rounded-full">
             <label className="relative flex-1">
               <span className="sr-only">Search</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
@@ -318,7 +318,7 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
             <Dropdown
               variant="bare"
               aria-label="City"
-              className="h-12 px-3 sm:w-48"
+              className="h-12 px-3 max-md:hidden sm:w-48"
               align="right"
               icon={<MapPin className="size-5" />}
               value={city}
@@ -379,8 +379,8 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
             </button>
           ))}
         </div>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[15px] text-muted">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 max-md:mb-4 max-md:gap-2">
+          <p className="text-[15px] text-muted max-md:text-[13px]">
             <span className="font-bold text-ink">{results.length}</span> {results.length === 1 ? "professional" : "professionals"} found
             {sort === "recommended" && homeKm && homeKm.size > 0 && <span> · those near your home first</span>}
           </p>
@@ -494,7 +494,18 @@ export function VendorSearch({ vendors, categories, cities }: { vendors: Vendor[
                 </button>
               </div>
             </div>
-            <div className="overflow-y-auto px-4 py-4">{filters}</div>
+            <div className="space-y-3 overflow-y-auto px-4 py-4">
+              <Dropdown
+                caption="City"
+                value={city}
+                onChange={(v) => {
+                  setCity(v);
+                  setArea("");
+                }}
+                options={cityNames}
+              />
+              {filters}
+            </div>
             <div className="border-t border-line px-4 py-3">
               <button type="button" onClick={() => setShowFilters(false)} className="h-12 w-full rounded-xl bg-primary text-[15px] font-bold text-white active:bg-primary-hover">
                 Show {results.length} {results.length === 1 ? "professional" : "professionals"}

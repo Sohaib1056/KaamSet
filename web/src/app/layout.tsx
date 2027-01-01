@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BottomNav } from "@/components/bottom-nav";
 import { PublicAppBar } from "@/components/public-app-bar";
+import { ScrollTop } from "@/components/scroll-top";
 import { PublicOnly } from "@/components/public-only";
 import { InstallApp } from "@/components/install-app";
 import { listCategories } from "@/lib/catalog";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#15803D",
+  themeColor: "#0e3b24",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <Suspense fallback={null}>
           <InstallApp />
+          <ScrollTop />
         </Suspense>
       </body>
     </html>
