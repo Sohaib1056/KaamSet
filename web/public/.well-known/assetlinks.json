@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "pk.kaamset.app",
+        "sha256_cert_fingerprints": ["1E:02:32:51:F8:06:C0:DE:F1:95:BF:7F:A8:F7:A7:63:B1:BB:5A:44:C2:C4:B4:90:80:CF:FF:E9:27:55:EA:0A"]
+      }
+    }]
